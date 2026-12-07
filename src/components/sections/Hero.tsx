@@ -1,11 +1,14 @@
-import { Footprints, House, Leaf } from "lucide-react";
+import { Leaf } from "lucide-react";
 import { site, whatsappLink } from "@/config/site";
 import { ButtonLink } from "@/components/ui/Button";
 import { OrganicImage } from "@/components/ui/OrganicImage";
-import { WhatsAppIcon } from "@/components/ui/icons";
+import { Icon, WhatsAppIcon } from "@/components/ui/icons";
+
+/** Cores dos ícones no cartão de serviços, na ordem dos serviços */
+const chipTones = ["bg-sage text-olive-deep", "bg-coral/35 text-coral-deep"];
 
 export function Hero() {
-  const { hero } = site;
+  const { hero, ui, services } = site;
   return (
     <section
       id="inicio"
@@ -24,19 +27,19 @@ export function Hero() {
           <div className="animate-rise mt-8 flex flex-col items-stretch gap-2 [animation-delay:220ms] sm:mt-10 sm:flex-row sm:items-center sm:gap-3">
             <ButtonLink href={whatsappLink()} external variant="primary">
               <WhatsAppIcon size={20} />
-              {hero.primaryCta}
+              {ui.cta.whatsapp}
             </ButtonLink>
             {/* No celular vira link discreto: a barra fixa já oferece os dois caminhos */}
             <a
               href="#contato"
               className="text-graphite decoration-graphite/30 sm:ring-graphite/25 sm:hover:bg-graphite sm:hover:text-cream inline-flex min-h-12 items-center justify-center rounded-full px-6 font-semibold underline decoration-2 underline-offset-[6px] sm:no-underline sm:ring-1 sm:transition-colors"
             >
-              {hero.secondaryCta}
+              {ui.cta.contact}
             </a>
           </div>
 
           <ul
-            aria-label="Destaques"
+            aria-label={ui.hero.highlightsLabel}
             className="animate-rise border-graphite/10 text-graphite/80 mt-10 hidden flex-wrap gap-x-7 gap-y-3 border-t pt-6 text-[0.95rem] font-medium [animation-delay:320ms] sm:flex"
           >
             {hero.highlights.map((item) => (
@@ -62,21 +65,17 @@ export function Hero() {
           />
 
           <ul
-            aria-label="Serviços oferecidos"
+            aria-label={ui.hero.servicesLabel}
             className="animate-rise bg-cream absolute -bottom-5 -left-[8%] flex flex-col gap-1.5 rounded-3xl p-3.5 shadow-[0_20px_50px_-24px_rgba(52,59,50,0.45)] [animation-delay:500ms] sm:-bottom-6 sm:p-5"
           >
-            <li className="flex items-center gap-3 text-[0.95rem] font-medium">
-              <span className="bg-sage text-olive-deep grid size-9 place-items-center rounded-full">
-                <House size={18} aria-hidden="true" />
-              </span>
-              Visitas domiciliares
-            </li>
-            <li className="flex items-center gap-3 text-[0.95rem] font-medium">
-              <span className="bg-coral/35 text-coral-deep grid size-9 place-items-center rounded-full">
-                <Footprints size={18} aria-hidden="true" />
-              </span>
-              Passeios
-            </li>
+            {services.items.map((service, i) => (
+              <li key={service.id} className="flex items-center gap-3 text-[0.95rem] font-medium">
+                <span className={`${chipTones[i % chipTones.length]} grid size-9 place-items-center rounded-full`}>
+                  <Icon name={service.icon} size={18} />
+                </span>
+                {service.title}
+              </li>
+            ))}
           </ul>
         </div>
       </div>

@@ -1,27 +1,70 @@
 /**
  * CONFIGURAÇÃO CENTRAL DO SITE
  * ---------------------------------------------------------------
- * Todos os dados de contato e textos editáveis. As fotos ficam em images.ts
- * ficam aqui. Para atualizar o site, edite apenas este arquivo.
+ * Todos os textos, contatos e informações comerciais ficam neste arquivo.
+ * As fotos ficam em images.ts. Os componentes apenas leem estes dados.
  *
  * Itens marcados com "PENDENTE" dependem de confirmação da Júlia.
+ * Guia de edição: CONTEUDO.md, na raiz do projeto.
+ *
+ * Modelos de texto aceitam variáveis entre chaves, preenchidas pelo site:
+ *   {name}       nome completo        {firstName} primeiro nome
+ *   {service}    nome do serviço      {pet}       nome do animal
+ *   {phone}      WhatsApp formatado   {count}     quantidade
  */
 
+import { fill } from "@/lib/text";
 import { images } from "./images";
 
 export type { ImageAsset } from "./images";
 
 export type ServiceId = "visitas" | "passeios";
 
+const services = [
+  {
+    id: "visitas" as ServiceId,
+    icon: "house",
+    title: "Visitas domiciliares",
+    summary: "Para quando você precisa se ausentar e quer que seu pet continue em casa, no ambiente dele.",
+    /** PENDENTE: confirmar com a Júlia os itens incluídos. */
+    includes: [
+      "Alimentação e água fresca, conforme suas orientações",
+      "Higiene do espaço, caixa de areia ou tapete higiênico",
+      "Companhia, brincadeiras e carinho",
+      "Atualizações sobre como foi a visita",
+    ],
+    image: images.visitas,
+  },
+  {
+    id: "passeios" as ServiceId,
+    icon: "footprints",
+    title: "Passeios",
+    summary: "Para gastar energia, explorar cheiros novos e manter a saúde física e emocional do seu cão.",
+    /** PENDENTE: confirmar com a Júlia os itens incluídos. */
+    includes: [
+      "Ritmo adaptado à idade, ao porte e à energia do cão",
+      "Condução segura, com atenção ao ambiente",
+      "Cuidado com calor, hidratação e pausas",
+      "Retorno sobre como foi o passeio",
+    ],
+    image: images.passeios,
+  },
+] as const;
+
 export const site = {
   /** PENDENTE: substituir pelo domínio final na Vercel */
   url: "https://julialopes-petsitter.vercel.app",
   name: "Júlia Lopes",
+  /** Como o nome aparece nas mensagens ("Olá, Júlia!") */
+  firstName: "Júlia",
+  profession: "Médica veterinária",
   role: "Médica veterinária e pet sitter",
   locale: "pt_BR",
 
   seo: {
     title: "Júlia Lopes | Pet sitter e médica veterinária",
+    /** Nome usado nos dados estruturados do Google */
+    businessName: "Júlia Lopes | Pet sitter",
     description:
       "Visitas domiciliares e passeios para cães e gatos com o olhar atento de uma médica veterinária. Cuidado individualizado, respeito à rotina e carinho.",
     keywords: [
@@ -37,7 +80,7 @@ export const site = {
     /** Apenas dígitos, com código do país (55) e DDD */
     whatsappNumber: "5562983462008",
     whatsappDisplay: "(62) 98346-2008",
-    whatsappGreeting: "Olá, Júlia! Vim pelo site e gostaria de saber mais sobre o pet sitter.",
+    whatsappGreeting: "Olá, {firstName}! Vim pelo site e gostaria de saber mais sobre o pet sitter.",
     instagramHandle: "medvet.julialopes",
     instagramUrl: "https://www.instagram.com/medvet.julialopes/",
   },
@@ -53,8 +96,6 @@ export const site = {
     title: "Seu pet merece cuidado de quem entende de amor e saúde.",
     description:
       "Visitas domiciliares e passeios feitos por uma médica veterinária. Seu animal fica no ambiente que conhece, com a rotina respeitada e alguém atento ao bem-estar dele enquanto você está fora.",
-    primaryCta: "Conversar no WhatsApp",
-    secondaryCta: "Solicitar atendimento",
     /** Destaques curtos exibidos abaixo dos botões (fatos do posicionamento, sem promessas) */
     highlights: ["Médica veterinária", "Cuidado no ambiente do seu pet", "Atendimento individualizado"],
     image: images.hero,
@@ -91,7 +132,7 @@ export const site = {
         text: "Se algo parecer diferente do normal, você é avisado na hora, com informações objetivas.",
       },
     ],
-    /** Deixa claro que o diferencial é o olhar, não o atendimento clínico */
+    /** PENDENTE: confirmar com a Júlia. Deixa claro que o diferencial é o olhar, não o atendimento clínico. */
     scope: {
       includesTitle: "O que o olhar veterinário acrescenta",
       includes: [
@@ -108,35 +149,8 @@ export const site = {
     title: "Dois serviços, um mesmo cuidado.",
     intro:
       "Escolha o que faz sentido para a rotina do seu pet. Os detalhes de cada atendimento são combinados com você.",
-    /** PENDENTE: confirmar com a Júlia os itens incluídos em cada serviço. */
-    items: [
-      {
-        id: "visitas" as ServiceId,
-        icon: "house",
-        title: "Visitas domiciliares",
-        summary: "Para quando você precisa se ausentar e quer que seu pet continue em casa, no ambiente dele.",
-        includes: [
-          "Alimentação e água fresca, conforme suas orientações",
-          "Higiene do espaço, caixa de areia ou tapete higiênico",
-          "Companhia, brincadeiras e carinho",
-          "Atualizações sobre como foi a visita",
-        ],
-        image: images.visitas,
-      },
-      {
-        id: "passeios" as ServiceId,
-        icon: "footprints",
-        title: "Passeios",
-        summary: "Para gastar energia, explorar cheiros novos e manter a saúde física e emocional do seu cão.",
-        includes: [
-          "Ritmo adaptado à idade, ao porte e à energia do cão",
-          "Condução segura, com atenção ao ambiente",
-          "Cuidado com calor, hidratação e pausas",
-          "Retorno sobre como foi o passeio",
-        ],
-        image: images.passeios,
-      },
-    ],
+    /** Fonte única: o hero, o formulário e as mensagens do WhatsApp leem esta lista. */
+    items: services,
   },
 
   why: {
@@ -174,19 +188,118 @@ export const site = {
   contactSection: {
     title: "Vamos conversar sobre o seu pet?",
     intro:
-      "Preencha os dados e sua mensagem chega organizada no WhatsApp da Júlia. Se preferir, fale direto pelo botão.",
+      "Preencha os dados e sua mensagem chega organizada no WhatsApp da {firstName}. Se preferir, fale direto pelo botão.",
     steps: [
       { title: "Preencha os dados", text: "Leva cerca de um minuto." },
       { title: "Confira no WhatsApp", text: "A mensagem abre pronta; você revisa e envia." },
-      { title: "Combine os detalhes", text: "Rotina, datas e cuidados são acertados com a Júlia." },
+      { title: "Combine os detalhes", text: "Rotina, datas e cuidados são acertados com a {firstName}." },
     ],
   },
 
   form: {
     species: ["Cão", "Gato", "Outro"],
-    services: ["Visitas domiciliares", "Passeios", "Ainda não sei"],
+    /** Opção extra exibida depois dos serviços no campo "Serviço desejado" */
+    serviceUndecided: "Ainda não sei",
+  },
+
+  /** Textos de interface: botões, rótulos, mensagens e avisos */
+  ui: {
+    skipToContent: "Pular para o conteúdo",
+    cta: {
+      whatsapp: "Conversar no WhatsApp",
+      whatsappShort: "WhatsApp",
+      whatsappWithPhone: "Conversar no WhatsApp {phone}",
+      contact: "Solicitar atendimento",
+    },
+    header: {
+      homeLabel: "{name}, voltar ao início",
+      navLabel: "Principal",
+      mobileNavLabel: "Menu",
+      openMenu: "Abrir menu",
+      closeMenu: "Fechar menu",
+    },
+    hero: {
+      highlightsLabel: "Destaques",
+      servicesLabel: "Serviços oferecidos",
+    },
+    about: {
+      instagramLink: "Acompanhe no Instagram @{handle}",
+    },
+    services: {
+      askShort: "Perguntar pelo WhatsApp",
+      askLong: "Perguntar sobre {service}",
+      whatsappMessage: "Olá, {firstName}! Vim pelo site e gostaria de saber mais sobre {service}.",
+    },
+    contact: {
+      stepsLabel: "Como funciona",
+      whatsappLabel: "WhatsApp",
+      instagramLabel: "Instagram",
+    },
+    form: {
+      requiredHint: "Todos os campos são obrigatórios, exceto a mensagem.",
+      errorSummaryOne: "Falta corrigir 1 campo.",
+      errorSummaryMany: "Falta corrigir {count} campos.",
+      groups: { tutor: "Seus dados", pet: "Sobre o pet", booking: "Atendimento" },
+      labels: {
+        tutorName: "Seu nome",
+        whatsapp: "Seu WhatsApp",
+        petName: "Nome do animal",
+        species: "Espécie",
+        service: "Serviço desejado",
+        period: "Data ou período",
+        message: "Mensagem",
+      },
+      optional: "(opcional)",
+      selectPlaceholder: "Selecione",
+      placeholders: {
+        whatsapp: "(62) 99999-9999",
+        period: "Ex.: 20 a 27 de dezembro",
+        message: "Rotina, idade, temperamento ou cuidados especiais do seu pet.",
+      },
+      errors: {
+        tutorName: "Informe seu nome.",
+        whatsapp: "Informe um WhatsApp com DDD, por exemplo (62) 99999-9999.",
+        petName: "Informe o nome do animal.",
+        species: "Escolha a espécie.",
+        service: "Escolha o serviço desejado.",
+        period: "Informe a data ou o período, por exemplo: 20 a 27 de dezembro.",
+      },
+      submit: "Enviar pelo WhatsApp",
+      privacyNote: "O WhatsApp abre com a mensagem pronta. Nenhum dado fica salvo neste site.",
+      success: {
+        title: "Mensagem pronta no WhatsApp",
+        text: "Abrimos o WhatsApp com os dados de {pet} já organizados. Confira e toque em enviar para a {firstName} receber.",
+        reopen: "Abrir o WhatsApp novamente",
+        reset: "Preencher outro pedido",
+      },
+      /** Mensagem enviada ao WhatsApp a partir do formulário */
+      whatsappMessage: {
+        intro: "Olá, {firstName}! Vim pelo site e gostaria de solicitar um atendimento.",
+        tutorName: "Tutor(a)",
+        whatsapp: "WhatsApp",
+        petName: "Nome do pet",
+        species: "Espécie",
+        service: "Serviço",
+        period: "Data ou período",
+        message: "Mensagem",
+      },
+    },
+    footer: {
+      rights: "Todos os direitos reservados.",
+    },
   },
 } as const;
 
-export const whatsappLink = (text: string = site.contact.whatsappGreeting) =>
-  `https://wa.me/${site.contact.whatsappNumber}?text=${encodeURIComponent(text)}`;
+/** Variáveis disponíveis em todos os modelos de texto */
+export const nameVars = { name: site.name, firstName: site.firstName } as const;
+
+/** Opções do campo "Serviço desejado": os serviços cadastrados + "Ainda não sei" */
+export const serviceOptions: readonly string[] = [
+  ...site.services.items.map((s) => s.title),
+  site.form.serviceUndecided,
+];
+
+export const whatsappLink = (text?: string) =>
+  `https://wa.me/${site.contact.whatsappNumber}?text=${encodeURIComponent(
+    text ?? fill(site.contact.whatsappGreeting, nameVars),
+  )}`;

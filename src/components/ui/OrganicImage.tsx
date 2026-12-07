@@ -20,8 +20,8 @@ type Props = {
 };
 
 /**
- * Fotografia com recorte orgânico. Ao trocar o placeholder por uma foto real,
- * basta atualizar `src` e `placeholder: false` em src/config/site.ts.
+ * Fotografia com recorte orgânico. As fotos e seus enquadramentos
+ * ficam em src/config/images.ts (guia: FOTOS.md).
  */
 export function OrganicImage({ image, shape = "soft", sizes, priority, className = "" }: Props) {
   const isSvg = image.src.endsWith(".svg");

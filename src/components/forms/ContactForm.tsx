@@ -2,7 +2,8 @@
 
 import { useId, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import { CircleAlert, CircleCheck, RotateCcw } from "lucide-react";
-import { site, whatsappLink } from "@/config/site";
+import { nameVars, serviceOptions, site, whatsappLink } from "@/config/site";
+import { fill } from "@/lib/text";
 import {
   buildWhatsappMessage,
   emptyContactForm,
@@ -20,6 +21,8 @@ const fieldBase =
   "w-full rounded-2xl border bg-white/70 px-4 py-3.5 text-base text-graphite placeholder:text-graphite/45 transition-[border-color,box-shadow] focus:outline-none focus:ring-4";
 const fieldOk = "border-graphite/15 focus:border-olive focus:ring-olive/20";
 const fieldErr = "border-coral-deep focus:border-coral-deep focus:ring-coral/30";
+
+const t = site.ui.form;
 
 export function ContactForm() {
   const uid = useId();
@@ -72,19 +75,18 @@ export function ContactForm() {
         <span className="bg-sage text-olive-deep grid size-14 place-items-center rounded-full">
           <CircleCheck size={28} aria-hidden="true" />
         </span>
-        <h3 className="mt-6 text-3xl">Mensagem pronta no WhatsApp</h3>
+        <h3 className="mt-6 text-3xl">{t.success.title}</h3>
         <p className="text-graphite/75 mt-3 max-w-md">
-          Abrimos o WhatsApp com os dados de {data.petName.trim()} já organizados. Confira e toque em enviar para a
-          Júlia receber.
+          {fill(t.success.text, { ...nameVars, pet: data.petName.trim() })}
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <a href={sentLink} target="_blank" rel="noopener noreferrer" className={buttonClass("primary")}>
             <WhatsAppIcon size={20} />
-            Abrir o WhatsApp novamente
+            {t.success.reopen}
           </a>
           <button type="button" onClick={reset} className={buttonClass("ghost")}>
             <RotateCcw size={18} aria-hidden="true" />
-            Preencher outro pedido
+            {t.success.reset}
           </button>
         </div>
       </div>
@@ -101,7 +103,7 @@ export function ContactForm() {
       className="bg-cream text-graphite rounded-[2rem] p-6 sm:p-10"
     >
       <p id={`${uid}-hint`} className="text-graphite/70 text-sm">
-        Todos os campos são obrigatórios, exceto a mensagem.
+        {t.requiredHint}
       </p>
 
       {submitted && errorCount > 0 && (
@@ -110,14 +112,14 @@ export function ContactForm() {
           className="bg-coral/20 text-coral-deep mt-4 flex items-center gap-2 rounded-2xl px-4 py-3 text-[0.95rem] font-medium"
         >
           <CircleAlert size={18} aria-hidden="true" />
-          {errorCount === 1 ? "Falta corrigir 1 campo." : `Falta corrigir ${errorCount} campos.`}
+          {errorCount === 1 ? t.errorSummaryOne : fill(t.errorSummaryMany, { count: errorCount })}
         </p>
       )}
 
       <fieldset className="mt-7">
-        <legend className={legendClass}>Seus dados</legend>
+        <legend className={legendClass}>{t.groups.tutor}</legend>
         <div className="grid gap-5 sm:grid-cols-2">
-          <Field label="Seu nome" htmlFor={id("tutorName")} error={errors.tutorName}>
+          <Field label={t.labels.tutorName} htmlFor={id("tutorName")} error={errors.tutorName}>
             <input
               id={id("tutorName")}
               name="tutorName"
@@ -131,7 +133,7 @@ export function ContactForm() {
             />
           </Field>
 
-          <Field label="Seu WhatsApp" htmlFor={id("whatsapp")} error={errors.whatsapp}>
+          <Field label={t.labels.whatsapp} htmlFor={id("whatsapp")} error={errors.whatsapp}>
             <input
               id={id("whatsapp")}
               name="whatsapp"
@@ -139,7 +141,7 @@ export function ContactForm() {
               inputMode="tel"
               autoComplete="tel-national"
               enterKeyHint="next"
-              placeholder="(62) 99999-9999"
+              placeholder={t.placeholders.whatsapp}
               value={data.whatsapp}
               onChange={update("whatsapp")}
               aria-invalid={!!errors.whatsapp}
@@ -151,9 +153,9 @@ export function ContactForm() {
       </fieldset>
 
       <fieldset className="mt-8">
-        <legend className={legendClass}>Sobre o pet</legend>
+        <legend className={legendClass}>{t.groups.pet}</legend>
         <div className="grid gap-5 sm:grid-cols-2">
-          <Field label="Nome do animal" htmlFor={id("petName")} error={errors.petName}>
+          <Field label={t.labels.petName} htmlFor={id("petName")} error={errors.petName}>
             <input
               id={id("petName")}
               name="petName"
@@ -167,7 +169,7 @@ export function ContactForm() {
             />
           </Field>
 
-          <Field label="Espécie" htmlFor={id("species")} error={errors.species}>
+          <Field label={t.labels.species} htmlFor={id("species")} error={errors.species}>
             <Select
               id={id("species")}
               value={data.species}
@@ -180,25 +182,25 @@ export function ContactForm() {
       </fieldset>
 
       <fieldset className="mt-8">
-        <legend className={legendClass}>Atendimento</legend>
+        <legend className={legendClass}>{t.groups.booking}</legend>
         <div className="grid gap-5 sm:grid-cols-2">
-          <Field label="Serviço desejado" htmlFor={id("service")} error={errors.service}>
+          <Field label={t.labels.service} htmlFor={id("service")} error={errors.service}>
             <Select
               id={id("service")}
               value={data.service}
               onChange={update("service")}
-              options={site.form.services}
+              options={serviceOptions}
               invalid={!!errors.service}
             />
           </Field>
 
-          <Field label="Data ou período" htmlFor={id("period")} error={errors.period}>
+          <Field label={t.labels.period} htmlFor={id("period")} error={errors.period}>
             <input
               id={id("period")}
               name="period"
               autoComplete="off"
               enterKeyHint="next"
-              placeholder="Ex.: 20 a 27 de dezembro"
+              placeholder={t.placeholders.period}
               value={data.period}
               onChange={update("period")}
               aria-invalid={!!errors.period}
@@ -207,13 +209,13 @@ export function ContactForm() {
             />
           </Field>
 
-          <Field label="Mensagem" optional htmlFor={id("message")} className="sm:col-span-2">
+          <Field label={t.labels.message} optional htmlFor={id("message")} className="sm:col-span-2">
             <textarea
               id={id("message")}
               name="message"
               rows={4}
               enterKeyHint="done"
-              placeholder="Rotina, idade, temperamento ou cuidados especiais do seu pet."
+              placeholder={t.placeholders.message}
               value={data.message}
               onChange={update("message")}
               className={`${fieldBase} resize-y ${fieldOk}`}
@@ -224,11 +226,9 @@ export function ContactForm() {
 
       <button type="submit" className={buttonClass("primary", "mt-8 w-full sm:w-auto")}>
         <WhatsAppIcon size={20} />
-        Enviar pelo WhatsApp
+        {t.submit}
       </button>
-      <p className="text-graphite/65 mt-4 text-sm">
-        O WhatsApp abre com a mensagem pronta. Nenhum dado fica salvo neste site.
-      </p>
+      <p className="text-graphite/65 mt-4 text-sm">{t.privacyNote}</p>
     </form>
   );
 }
@@ -254,7 +254,7 @@ function Field({
     <div className={className}>
       <label htmlFor={htmlFor} className="mb-2 block text-[0.95rem] font-semibold">
         {label}
-        {optional && <span className="text-graphite/60 ml-1.5 font-normal">(opcional)</span>}
+        {optional && <span className="text-graphite/60 ml-1.5 font-normal">{t.optional}</span>}
       </label>
       {children}
       {error && (
@@ -291,7 +291,7 @@ function Select({
         className={`${fieldBase} appearance-none pr-11 ${value ? "" : "text-graphite/45"} ${invalid ? fieldErr : fieldOk}`}
       >
         <option value="" disabled>
-          Selecione
+          {t.selectPlaceholder}
         </option>
         {options.map((o) => (
           <option key={o} value={o} className="text-graphite">

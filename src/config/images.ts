@@ -4,7 +4,7 @@
  * Cada espaço tem uma função, uma proporção e um arquivo próprio.
  * Para trocar uma imagem temporária pela foto real:
  *   1. salve a foto na pasta indicada (ex.: public/images/hero/hero.jpg);
- *   2. altere `src` e `alt` abaixo (e `placeholder: false`, se houver);
+ *   2. altere `src` e `alt` abaixo;
  *   3. se o rosto ou o animal ficar cortado, ajuste `position`
  *      (ex.: "50% 30%" sobe o enquadramento).
  *
@@ -14,8 +14,6 @@
 export type ImageAsset = {
   src: string;
   alt: string;
-  /** true enquanto for imagem temporária */
-  placeholder?: boolean;
   /** Enquadramento (CSS object-position). Padrão: "50% 50%". */
   position?: string;
 };

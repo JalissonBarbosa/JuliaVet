@@ -1,5 +1,6 @@
 import { Check } from "lucide-react";
-import { site, whatsappLink } from "@/config/site";
+import { nameVars, site, whatsappLink } from "@/config/site";
+import { fill } from "@/lib/text";
 import { ButtonLink } from "@/components/ui/Button";
 import { OrganicImage } from "@/components/ui/OrganicImage";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -11,7 +12,7 @@ const tones = [
 ];
 
 export function Services() {
-  const { services } = site;
+  const { services, ui } = site;
   return (
     <section id="servicos" aria-labelledby="servicos-titulo" className="section-y">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
@@ -60,15 +61,17 @@ export function Services() {
                   <div className="mt-auto pt-9">
                     <ButtonLink
                       href={whatsappLink(
-                        `Olá, Júlia! Vim pelo site e gostaria de saber mais sobre ${service.title.toLowerCase()}.`,
+                        fill(ui.services.whatsappMessage, { ...nameVars, service: service.title.toLowerCase() }),
                       )}
                       external
                       variant="primary"
                       className="w-full sm:w-auto"
                     >
                       <WhatsAppIcon size={20} />
-                      <span className="sm:hidden">Perguntar pelo WhatsApp</span>
-                      <span className="hidden sm:inline">Perguntar sobre {service.title.toLowerCase()}</span>
+                      <span className="sm:hidden">{ui.services.askShort}</span>
+                      <span className="hidden sm:inline">
+                        {fill(ui.services.askLong, { service: service.title.toLowerCase() })}
+                      </span>
                     </ButtonLink>
                   </div>
                 </div>

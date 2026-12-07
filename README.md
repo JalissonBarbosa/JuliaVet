@@ -38,7 +38,7 @@ npm test           # testes
 
 ## Onde editar o conteúdo
 
-Textos e contatos ficam em **`src/config/site.ts`**: contatos, textos de cada seção, serviços, itens incluídos e opções do formulário. Itens marcados com `PENDENTE` dependem de confirmação.
+Todos os textos ficam em **`src/config/site.ts`**: contatos, textos de cada seção, serviços, opções do formulário e textos de interface (botões, rótulos, mensagens do WhatsApp, avisos), no bloco `ui`. Os componentes não têm texto próprio. Itens marcados com `PENDENTE` dependem de confirmação.
 
 ### Trocar as fotos temporárias
 
@@ -53,9 +53,10 @@ Os SVGs temporários são gerados por `node scripts/generate-placeholders.mjs`.
 ```
 src/
   app/            layout (SEO, JSON-LD), página, sitemap, robots, ícone, estilos globais
-  config/site.ts  dados e textos editáveis
+  config/site.ts  todos os textos e dados editáveis (serviços são fonte única)
   config/images.ts espaços de fotografia (função, proporção, enquadramento)
   lib/whatsapp.ts validação, máscara de telefone e mensagem do WhatsApp (+ testes)
+  lib/text.ts     preenchimento de variáveis nos textos ({firstName}, {service}…)
   components/
     layout/       Header, Footer, MobileCtaBar
     sections/     Hero, About, VetEye, Services, WhyChoose, Gallery, Contact

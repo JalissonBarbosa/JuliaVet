@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { site, whatsappLink } from "@/config/site";
+import { nameVars, site, whatsappLink } from "@/config/site";
+import { fill } from "@/lib/text";
 import { InstagramIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { buttonClass } from "@/components/ui/Button";
 
@@ -58,13 +59,13 @@ export function Header() {
           href="#inicio"
           onClick={() => setOpen(false)}
           className="flex min-h-12 flex-col justify-center leading-none"
-          aria-label={`${site.name}, voltar ao início`}
+          aria-label={fill(site.ui.header.homeLabel, nameVars)}
         >
           <span className="font-display text-graphite text-[1.45rem]">{site.name}</span>
           <span className="text-olive-deep mt-1 text-[0.8125rem] font-medium">{site.role}</span>
         </a>
 
-        <nav aria-label="Principal" className="hidden md:block">
+        <nav aria-label={site.ui.header.navLabel} className="hidden md:block">
           <ul className="flex items-center gap-2 text-[0.95rem] font-medium">
             {site.nav.map((item) => {
               const isActive = active === item.href;
@@ -93,7 +94,7 @@ export function Header() {
             className={buttonClass("primary", "!min-h-11 !py-2.5")}
           >
             <WhatsAppIcon size={18} />
-            WhatsApp
+            {site.ui.cta.whatsappShort}
           </a>
         </div>
 
@@ -102,7 +103,7 @@ export function Header() {
           className="text-graphite -mr-2 grid size-12 place-items-center rounded-full md:hidden"
           aria-expanded={open}
           aria-controls="menu-mobile"
-          aria-label={open ? "Fechar menu" : "Abrir menu"}
+          aria-label={open ? site.ui.header.closeMenu : site.ui.header.openMenu}
           onClick={() => setOpen((v) => !v)}
         >
           {open ? <X size={26} aria-hidden="true" /> : <Menu size={26} aria-hidden="true" />}
@@ -111,7 +112,7 @@ export function Header() {
 
       <nav
         id="menu-mobile"
-        aria-label="Menu"
+        aria-label={site.ui.header.mobileNavLabel}
         hidden={!open}
         className="bg-cream h-[calc(100dvh-4.5rem)] overflow-y-auto px-5 pb-10 md:hidden"
       >
@@ -136,7 +137,7 @@ export function Header() {
           className={buttonClass("primary", "mt-8 w-full")}
         >
           <WhatsAppIcon size={20} />
-          Conversar no WhatsApp
+          {site.ui.cta.whatsapp}
         </a>
         <a
           href={site.contact.instagramUrl}

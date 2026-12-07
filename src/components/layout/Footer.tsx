@@ -35,7 +35,7 @@ export function Footer() {
       </div>
       <div className="border-cream/10 border-t">
         <p className="text-cream/60 mx-auto max-w-7xl px-5 py-6 text-sm sm:px-8">
-          © {year} {site.name}. Todos os direitos reservados.
+          © {year} {site.name}. {site.ui.footer.rights}
         </p>
       </div>
     </footer>

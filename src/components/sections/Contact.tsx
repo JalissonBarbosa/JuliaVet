@@ -1,9 +1,10 @@
-import { site, whatsappLink } from "@/config/site";
+import { nameVars, site, whatsappLink } from "@/config/site";
+import { fill } from "@/lib/text";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { InstagramIcon, WhatsAppIcon } from "@/components/ui/icons";
 
 export function Contact() {
-  const { contactSection, contact } = site;
+  const { contactSection, contact, ui } = site;
   return (
     <section id="contato" aria-labelledby="contato-titulo" className="section-y bg-olive-deep text-cream">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16">
@@ -11,10 +12,10 @@ export function Contact() {
           <h2 id="contato-titulo" className="text-title">
             {contactSection.title}
           </h2>
-          <p className="text-lead text-cream/85 mt-6 max-w-md">{contactSection.intro}</p>
+          <p className="text-lead text-cream/85 mt-6 max-w-md">{fill(contactSection.intro, nameVars)}</p>
 
           {/* Sequência real do atendimento: por isso a numeração */}
-          <ol aria-label="Como funciona" className="mt-10 flex flex-col gap-5">
+          <ol aria-label={ui.contact.stepsLabel} className="mt-10 flex flex-col gap-5">
             {contactSection.steps.map((step, i) => (
               <li key={step.title} className="flex gap-4">
                 <span
@@ -25,7 +26,7 @@ export function Contact() {
                 </span>
                 <div className="pt-1.5">
                   <p className="text-cream font-semibold">{step.title}</p>
-                  <p className="text-cream/75 mt-0.5">{step.text}</p>
+                  <p className="text-cream/75 mt-0.5">{fill(step.text, nameVars)}</p>
                 </div>
               </li>
             ))}
@@ -34,13 +35,13 @@ export function Contact() {
           <ul className="mt-10 hidden flex-col gap-3 lg:flex">
             <ContactLink
               href={whatsappLink()}
-              label="WhatsApp"
+              label={ui.contact.whatsappLabel}
               value={contact.whatsappDisplay}
               icon={<WhatsAppIcon size={22} />}
             />
             <ContactLink
               href={contact.instagramUrl}
-              label="Instagram"
+              label={ui.contact.instagramLabel}
               value={`@${contact.instagramHandle}`}
               icon={<InstagramIcon size={22} />}
             />
@@ -53,13 +54,13 @@ export function Contact() {
           <ul className="mt-6 flex flex-col gap-3 lg:hidden">
             <ContactLink
               href={whatsappLink()}
-              label="WhatsApp"
+              label={ui.contact.whatsappLabel}
               value={contact.whatsappDisplay}
               icon={<WhatsAppIcon size={22} />}
             />
             <ContactLink
               href={contact.instagramUrl}
-              label="Instagram"
+              label={ui.contact.instagramLabel}
               value={`@${contact.instagramHandle}`}
               icon={<InstagramIcon size={22} />}
             />

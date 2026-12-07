@@ -1,4 +1,5 @@
 import { site } from "@/config/site";
+import { fill } from "@/lib/text";
 import { OrganicImage } from "@/components/ui/OrganicImage";
 import { InstagramIcon } from "@/components/ui/icons";
 
@@ -33,7 +34,7 @@ export function About() {
             className="text-olive-deep decoration-olive/30 hover:decoration-olive-deep mt-8 inline-flex min-h-11 items-center gap-3 py-2 font-semibold underline decoration-2 underline-offset-[6px] transition-colors"
           >
             <InstagramIcon size={20} />
-            Acompanhe no Instagram @{contact.instagramHandle}
+            {fill(site.ui.about.instagramLink, { handle: contact.instagramHandle })}
           </a>
         </div>
       </div>

@@ -30,12 +30,12 @@ export const viewport: Viewport = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  name: `${site.name} | Pet sitter`,
+  name: site.seo.businessName,
   description: site.seo.description,
   url: site.url,
   telephone: `+${site.contact.whatsappNumber}`,
   sameAs: [site.contact.instagramUrl],
-  founder: { "@type": "Person", name: site.name, jobTitle: "Médica veterinária" },
+  founder: { "@type": "Person", name: site.name, jobTitle: site.profession },
   makesOffer: site.services.items.map((s) => ({
     "@type": "Offer",
     itemOffered: { "@type": "Service", name: s.title, description: s.summary },
@@ -50,7 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           href="#conteudo"
           className="focus:bg-graphite focus:text-cream sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:px-5 focus:py-3"
         >
-          Pular para o conteúdo
+          {site.ui.skipToContent}
         </a>
         {children}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

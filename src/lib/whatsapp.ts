@@ -1,3 +1,6 @@
+import { nameVars, site } from "@/config/site";
+import { fill } from "@/lib/text";
+
 export type ContactFormData = {
   tutorName: string;
   whatsapp: string;
@@ -34,31 +37,32 @@ export function formatPhone(value: string): string {
 
 export function validateContactForm(data: ContactFormData): ContactFormErrors {
   const errors: ContactFormErrors = {};
+  const msg = site.ui.form.errors;
   const phone = onlyDigits(data.whatsapp);
 
-  if (data.tutorName.trim().length < 2) errors.tutorName = "Informe seu nome.";
-  if (phone.length < 10 || phone.length > 11)
-    errors.whatsapp = "Informe um WhatsApp com DDD, por exemplo (62) 99999-9999.";
-  if (data.petName.trim().length < 1) errors.petName = "Informe o nome do animal.";
-  if (!data.species) errors.species = "Escolha a espécie.";
-  if (!data.service) errors.service = "Escolha o serviço desejado.";
-  if (data.period.trim().length < 3) errors.period = "Informe a data ou o período, por exemplo: 20 a 27 de dezembro.";
-  // "Mensagem" é opcional (fase 2).
+  if (data.tutorName.trim().length < 2) errors.tutorName = msg.tutorName;
+  if (phone.length < 10 || phone.length > 11) errors.whatsapp = msg.whatsapp;
+  if (data.petName.trim().length < 1) errors.petName = msg.petName;
+  if (!data.species) errors.species = msg.species;
+  if (!data.service) errors.service = msg.service;
+  if (data.period.trim().length < 3) errors.period = msg.period;
+  // "Mensagem" é opcional.
 
   return errors;
 }
 
 export function buildWhatsappMessage(data: ContactFormData): string {
+  const t = site.ui.form.whatsappMessage;
   const message = data.message.trim();
   return [
-    "Olá, Júlia! Vim pelo site e gostaria de solicitar um atendimento.",
+    fill(t.intro, nameVars),
     "",
-    `*Tutor(a):* ${data.tutorName.trim()}`,
-    `*WhatsApp:* ${formatPhone(data.whatsapp)}`,
-    `*Nome do pet:* ${data.petName.trim()}`,
-    `*Espécie:* ${data.species}`,
-    `*Serviço:* ${data.service}`,
-    `*Data ou período:* ${data.period.trim()}`,
-    ...(message ? ["", "*Mensagem:*", message] : []),
+    `*${t.tutorName}:* ${data.tutorName.trim()}`,
+    `*${t.whatsapp}:* ${formatPhone(data.whatsapp)}`,
+    `*${t.petName}:* ${data.petName.trim()}`,
+    `*${t.species}:* ${data.species}`,
+    `*${t.service}:* ${data.service}`,
+    `*${t.period}:* ${data.period.trim()}`,
+    ...(message ? ["", `*${t.message}:*`, message] : []),
   ].join("\n");
 }

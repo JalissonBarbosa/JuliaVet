@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { site, whatsappLink } from "@/config/site";
+import { fill } from "@/lib/text";
 import { WhatsAppIcon } from "@/components/ui/icons";
 
 /**
@@ -46,17 +47,17 @@ export function MobileCtaBar() {
           href="#contato"
           className="text-graphite ring-graphite/25 flex min-h-12 flex-1 items-center justify-center rounded-full text-[0.95rem] font-semibold ring-1"
         >
-          Solicitar atendimento
+          {site.ui.cta.contact}
         </a>
         <a
           href={whatsappLink()}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`Conversar no WhatsApp ${site.contact.whatsappDisplay}`}
+          aria-label={fill(site.ui.cta.whatsappWithPhone, { phone: site.contact.whatsappDisplay })}
           className="bg-olive-deep text-cream flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full text-[0.95rem] font-semibold"
         >
           <WhatsAppIcon size={18} />
-          WhatsApp
+          {site.ui.cta.whatsappShort}
         </a>
       </div>
     </div>
