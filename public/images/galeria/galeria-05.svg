@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" role="img" aria-label="Foto em breve">
+<rect width="100%" height="100%" fill="#657B50"/>
+<circle cx="600" cy="552" r="250.79999999999998" fill="#7A9163"/>
+<g transform="translate(468 420) scale(11)" fill="none" stroke="#FFF8EB" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20"/><path d="M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13"/></g>
+<text x="50%" y="886.8" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="48" fill="#FFF8EB" opacity="0.85">Foto em breve</text>
+</svg>
