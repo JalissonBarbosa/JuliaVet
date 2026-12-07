@@ -1,13 +1,16 @@
 import {
   CalendarHeart,
+  Clock,
   Eye,
   Footprints,
   HandHeart,
   Heart,
   House,
+  MapPin,
   MessageCircle,
   PawPrint,
   Stethoscope,
+  Wallet,
   type LucideIcon,
   type LucideProps,
 } from "lucide-react";
@@ -23,6 +26,9 @@ const iconMap: Record<string, LucideIcon> = {
   "calendar-heart": CalendarHeart,
   heart: Heart,
   stethoscope: Stethoscope,
+  "map-pin": MapPin,
+  clock: Clock,
+  wallet: Wallet,
 };
 
 export function Icon({ name, ...props }: { name: string } & LucideProps) {

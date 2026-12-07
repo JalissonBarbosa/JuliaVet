@@ -1,0 +1,110 @@
+# Guia de conteúdo
+
+Todos os textos e informações comerciais do site ficam em **`src/config/site.ts`**.
+Os componentes não têm texto próprio: para mudar qualquer frase, edite só esse arquivo.
+As fotos têm guia próprio: [`FOTOS.md`](FOTOS.md).
+
+## Regra principal
+
+**Preencha somente com informações confirmadas pela doutora Júlia.** Campo vazio não é erro:
+no site publicado, ele simplesmente não aparece.
+
+## Onde fica cada informação
+
+| Informação | Caminho em `site.ts` | Onde aparece | Situação |
+| --- | --- | --- | --- |
+| Nome, cargo e primeiro nome | `name`, `role`, `profession`, `firstName` | Cabeçalho, rodapé, mensagens | Confirmado |
+| Domínio do site | `url` | SEO, sitemap | Provisório |
+| WhatsApp e Instagram | `contact` | Botões, contato, rodapé | Do briefing; falta confirmação dela |
+| Apresentação profissional | `about.title`, `about.paragraphs` | Seção "Sobre" | Proposta; falta aprovação |
+| Formação | `professional.education` | "Sobre", abaixo do texto | Vazio |
+| Experiência | `professional.experience` | "Sobre", abaixo do texto | Vazio |
+| Registro (CRMV) | `professional.crmv` | "Sobre" e rodapé | Vazio |
+| Serviços | `services.items` | Cartões, hero, formulário, WhatsApp | Itens propostos; falta aprovação |
+| Área de atendimento | `services.info.area` | Faixa "Como funciona o atendimento" | Vazio |
+| Horários | `services.info.hours` | Faixa "Como funciona o atendimento" | Vazio |
+| Preços e condições | `services.info.pricing` | Faixa "Como funciona o atendimento" | Vazio |
+| Diferencial veterinário | `vetEye` | Seção escura "O olhar veterinário" | Proposta; falta aprovação |
+| Textos de botões, formulário, avisos | `ui` | Todo o site | Definidos pela equipe |
+
+### Exemplos de preenchimento
+
+Os valores abaixo são **apenas ilustrativos do formato**, não dados reais:
+
+```ts
+professional: {
+  crmv: "CRMV-GO 0000",
+  education: [{ title: "Medicina Veterinária", institution: "Nome da instituição", year: "0000" }],
+  experience: "Uma ou duas frases aprovadas por ela.",
+},
+
+services.info.area = { summary: "Frase curta sobre a região atendida", details: ["Linha opcional"] }
+services.info.hours = { summary: "Frase curta sobre dias e horários", details: [] }
+services.info.pricing = { summary: "Ex.: valores informados pelo WhatsApp", details: ["Forma de pagamento", "Cancelamento"] }
+```
+
+- `summary: null` esconde o bloco. Os blocos da faixa aparecem só quando têm `summary`.
+- Se nenhum dos três estiver preenchido, a faixa "Como funciona o atendimento" inteira some.
+- Divulgação de formação e títulos deve ser exata (Resolução CFMV nº 1.649/2025).
+- Não publicar valores de procedimentos clínicos: o pet sitter não inclui atendimento clínico.
+
+### Serviços: fonte única
+
+Os serviços ficam só em `services.items`. O cartão do hero, as opções do formulário e as mensagens
+do WhatsApp leem essa lista. Para renomear ou acrescentar um serviço, edite apenas ali.
+Ícones disponíveis: `src/components/ui/icons.tsx`.
+
+### Variáveis nos textos
+
+Alguns textos aceitam variáveis entre chaves, preenchidas automaticamente:
+
+| Variável | Valor |
+| --- | --- |
+| `{name}` | Nome completo (`name`) |
+| `{firstName}` | Primeiro nome (`firstName`) |
+| `{service}` | Nome do serviço, em minúsculas |
+| `{pet}` | Nome do animal informado no formulário |
+| `{phone}` | WhatsApp formatado |
+| `{count}` | Quantidade (ex.: campos com erro) |
+| `{handle}` | Usuário do Instagram |
+
+Um teste automático falha se algum texto usar uma variável que não existe.
+
+## Modos do site e trava de publicação
+
+| Modo | Como é ativado | Marcadores de revisão | Trava |
+| --- | --- | --- | --- |
+| Desenvolvimento | `npm run dev` | Sim | Nunca bloqueia |
+| Prévia | `npm run build:previa`, `npm run build:previa-estatica`, prévias da Vercel, `npm run build` local | Sim | Nunca bloqueia |
+| Produção | Deploy de produção da Vercel, `npm run build:producao` | Não | **Bloqueia** enquanto houver pendência |
+
+- **Marcadores de revisão:** campos comerciais vazios aparecem como `[Área de atendimento]`, `[Formação]` etc.
+  Servem para aprovar o layout sem inventar dados. Para ver a prévia como ficará publicada,
+  use `SITE_REVIEW_MARKERS=0`.
+- **Forçar um modo:** `SITE_MODE=development | preview | production`.
+
+### O que a trava verifica
+
+A produção só é gerada quando `url` não é mais o domínio provisório e todos os itens de
+`confirmations` estão como `true`:
+
+| Item | Marcar `true` quando |
+| --- | --- |
+| `textoSobre` | A Júlia aprovar o texto do "Sobre" |
+| `itensDosServicos` | A Júlia aprovar os itens de cada serviço |
+| `escopoVeterinario` | A Júlia aprovar "o que acrescenta" e "o que não faz parte" |
+| `informacoesComerciais` | Formação, experiência, CRMV, área, horários e preços estiverem revisados (vazios só por decisão dela) |
+| `contatos` | A Júlia confirmar WhatsApp e Instagram |
+| `autorizacaoDasFotos` | Houver autorização de uso das fotos dela e dos animais e tutores |
+| `fotosDefinitivas` | As fotos definitivas forem aplicadas (última etapa) |
+
+Para ver as pendências sem rodar o build: `npm run publicacao:verificar`.
+
+## Depois de editar
+
+```bash
+npm test                     # 50 testes, incluindo consistência do conteúdo
+npm run typecheck && npm run lint
+npm run dev                  # conferir no navegador (celular e computador)
+npm run publicacao:verificar # o que ainda falta para publicar
+```

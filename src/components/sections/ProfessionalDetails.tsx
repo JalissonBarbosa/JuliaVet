@@ -1,0 +1,43 @@
+import { site } from "@/config/site";
+import { showReviewMarkers } from "@/config/publication";
+import { ReviewMarker } from "@/components/ui/ReviewMarker";
+
+/**
+ * Formação, experiência e registro profissional, exibidos no "Sobre".
+ * Campos vazios ficam ocultos; sem nenhum campo preenchido, o bloco inteiro some.
+ */
+export function ProfessionalDetails() {
+  const { professional, ui } = site;
+  const education = professional.education.map(
+    (e) => [e.title, e.institution].filter(Boolean).join(", ") + (e.year ? ` (${e.year})` : ""),
+  );
+
+  const items = [
+    { label: ui.about.educationLabel, values: education },
+    { label: ui.about.experienceLabel, values: professional.experience ? [professional.experience] : [] },
+    { label: ui.about.registryLabel, values: professional.crmv ? [professional.crmv] : [] },
+  ].filter((item) => item.values.length > 0 || showReviewMarkers);
+
+  if (items.length === 0) return null;
+
+  return (
+    <dl className="border-graphite/10 mt-8 grid max-w-[36rem] gap-x-8 gap-y-5 border-t pt-6 sm:grid-cols-2">
+      {items.map((item) => (
+        <div key={item.label}>
+          <dt className="text-olive-deep text-sm font-semibold">{item.label}</dt>
+          {item.values.length > 0 ? (
+            item.values.map((v) => (
+              <dd key={v} className="text-graphite/80 mt-1">
+                {v}
+              </dd>
+            ))
+          ) : (
+            <dd className="mt-1">
+              <ReviewMarker label={item.label} />
+            </dd>
+          )}
+        </div>
+      ))}
+    </dl>
+  );
+}

@@ -2,6 +2,7 @@ import { site } from "@/config/site";
 import { fill } from "@/lib/text";
 import { OrganicImage } from "@/components/ui/OrganicImage";
 import { InstagramIcon } from "@/components/ui/icons";
+import { ProfessionalDetails } from "./ProfessionalDetails";
 
 export function About() {
   const { about, contact } = site;
@@ -27,6 +28,7 @@ export function About() {
               <p key={p.slice(0, 24)}>{p}</p>
             ))}
           </div>
+          <ProfessionalDetails />
           <a
             href={contact.instagramUrl}
             target="_blank"

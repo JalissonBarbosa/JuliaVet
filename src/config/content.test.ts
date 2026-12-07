@@ -32,7 +32,7 @@ describe("textos centralizados", () => {
   it("não deixam o nome da profissional escrito direto nos componentes", () => {
     const code = filesUnder(path.join(process.cwd(), "src"))
       .filter(
-        (f) => /\.(tsx?|css)$/.test(f) && !f.includes("/config/") && !f.endsWith(".test.ts") && !f.endsWith("text.ts"),
+        (f) => /\.(tsx?|css)$/.test(f) && !f.includes("/config/") && !/\.test\.tsx?$/.test(f) && !f.endsWith("text.ts"),
       )
       .filter((f) => readFileSync(f, "utf8").includes(site.firstName));
     expect(code).toEqual([]);

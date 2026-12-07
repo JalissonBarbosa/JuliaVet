@@ -20,6 +20,95 @@ export type { ImageAsset } from "./images";
 
 export type ServiceId = "visitas" | "passeios";
 
+/* ---------------------------------------------------------------
+ * INFORMAÇÕES COMERCIAIS (Fase 04)
+ * Tudo começa vazio. Campo vazio = bloco oculto no site publicado.
+ * Preencha SOMENTE com informações confirmadas pela Júlia.
+ * ------------------------------------------------------------- */
+
+export type Education = {
+  /** Ex.: "Medicina Veterinária" */
+  title: string;
+  /** Ex.: nome da universidade */
+  institution?: string;
+  /** Ex.: "2020" */
+  year?: string;
+};
+
+export type InfoBlock = {
+  /** Frase curta exibida em destaque. Vazio (null) = bloco oculto. */
+  summary: string | null;
+  /** Linhas complementares, opcionais */
+  details: string[];
+};
+
+export type Professional = {
+  /** Ex.: "CRMV-GO 0000". Vazio = não exibido. */
+  crmv: string | null;
+  /** Formação acadêmica e cursos que ela quiser divulgar */
+  education: Education[];
+  /** Experiência profissional, em uma ou duas frases */
+  experience: string | null;
+};
+
+export type ServiceInfo = {
+  /** Área de atendimento (bairros, cidades, deslocamento) */
+  area: InfoBlock;
+  /** Dias, horários, antecedência para agendar */
+  hours: InfoBlock;
+  /** Política de preços e condições (pagamento, cancelamento) */
+  pricing: InfoBlock;
+};
+
+/** PENDENTE: preencher só com dados confirmados pela Júlia (ver CONTEUDO.md). */
+const professional: Professional = {
+  crmv: null,
+  education: [],
+  experience: null,
+};
+
+/** PENDENTE: preencher só com dados confirmados pela Júlia (ver CONTEUDO.md). */
+const serviceInfo: ServiceInfo = {
+  area: { summary: null, details: [] },
+  hours: { summary: null, details: [] },
+  pricing: { summary: null, details: [] },
+};
+
+/**
+ * TRAVA DE PUBLICAÇÃO
+ * Cada item precisa ser marcado como true, após confirmação da Júlia,
+ * antes de gerar a versão de produção. Desenvolvimento e prévia não são bloqueados.
+ */
+export type Confirmations = {
+  /** Texto da seção "Sobre" aprovado */
+  textoSobre: boolean;
+  /** Itens incluídos em cada serviço aprovados */
+  itensDosServicos: boolean;
+  /** Textos do escopo do olhar veterinário aprovados */
+  escopoVeterinario: boolean;
+  /** Formação, experiência, CRMV, área, horários e preços revisados (vazios só por decisão dela) */
+  informacoesComerciais: boolean;
+  /** WhatsApp e Instagram confirmados por ela */
+  contatos: boolean;
+  /** Autorização de uso da foto dela e das fotos de animais e tutores */
+  autorizacaoDasFotos: boolean;
+  /** Fotos definitivas aplicadas (última etapa do projeto) */
+  fotosDefinitivas: boolean;
+};
+
+const confirmations: Confirmations = {
+  textoSobre: false,
+  itensDosServicos: false,
+  escopoVeterinario: false,
+  informacoesComerciais: false,
+  contatos: false,
+  autorizacaoDasFotos: false,
+  fotosDefinitivas: false,
+};
+
+/** Domínio provisório: a trava impede publicar em produção com ele */
+export const PROVISIONAL_URL = "https://julialopes-petsitter.vercel.app";
+
 const services = [
   {
     id: "visitas" as ServiceId,
@@ -53,7 +142,7 @@ const services = [
 
 export const site = {
   /** PENDENTE: substituir pelo domínio final na Vercel */
-  url: "https://julialopes-petsitter.vercel.app",
+  url: PROVISIONAL_URL as string,
   name: "Júlia Lopes",
   /** Como o nome aparece nas mensagens ("Olá, Júlia!") */
   firstName: "Júlia",
@@ -111,6 +200,9 @@ export const site = {
     image: images.about,
   },
 
+  /** Formação, experiência e registro profissional (exibidos no "Sobre" e no rodapé) */
+  professional,
+
   vetEye: {
     title: "O olhar veterinário faz diferença no dia a dia.",
     intro:
@@ -151,6 +243,8 @@ export const site = {
       "Escolha o que faz sentido para a rotina do seu pet. Os detalhes de cada atendimento são combinados com você.",
     /** Fonte única: o hero, o formulário e as mensagens do WhatsApp leem esta lista. */
     items: services,
+    /** Faixa "Como funciona o atendimento", abaixo dos cartões de serviço */
+    info: serviceInfo,
   },
 
   why: {
@@ -202,6 +296,9 @@ export const site = {
     serviceUndecided: "Ainda não sei",
   },
 
+  /** Trava de publicação: ver confirmations, acima */
+  confirmations,
+
   /** Textos de interface: botões, rótulos, mensagens e avisos */
   ui: {
     skipToContent: "Pular para o conteúdo",
@@ -224,6 +321,15 @@ export const site = {
     },
     about: {
       instagramLink: "Acompanhe no Instagram @{handle}",
+      educationLabel: "Formação",
+      experienceLabel: "Experiência",
+      registryLabel: "Registro profissional",
+    },
+    serviceInfo: {
+      title: "Como funciona o atendimento",
+      areaLabel: "Área de atendimento",
+      hoursLabel: "Horários",
+      pricingLabel: "Valores e condições",
     },
     services: {
       askShort: "Perguntar pelo WhatsApp",

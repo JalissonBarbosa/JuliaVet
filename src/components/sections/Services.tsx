@@ -5,6 +5,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { OrganicImage } from "@/components/ui/OrganicImage";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Icon, WhatsAppIcon } from "@/components/ui/icons";
+import { ServiceInfoBand } from "./ServiceInfoBand";
 
 const tones = [
   { panel: "bg-sage", chip: "bg-olive-deep text-cream", check: "text-olive-deep" },
@@ -79,6 +80,8 @@ export function Services() {
             );
           })}
         </div>
+
+        <ServiceInfoBand />
       </div>
     </section>
   );

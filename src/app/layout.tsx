@@ -1,6 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { site } from "@/config/site";
+import { assertPublishable, siteMode } from "@/config/publication";
+
+// Trava de publicação: interrompe o build de produção enquanto houver pendências.
+assertPublishable(siteMode);
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -36,6 +40,8 @@ const jsonLd = {
   telephone: `+${site.contact.whatsappNumber}`,
   sameAs: [site.contact.instagramUrl],
   founder: { "@type": "Person", name: site.name, jobTitle: site.profession },
+  ...(site.services.info.area.summary ? { areaServed: site.services.info.area.summary } : {}),
+  ...(site.professional.crmv ? { identifier: site.professional.crmv } : {}),
   makesOffer: site.services.items.map((s) => ({
     "@type": "Offer",
     itemOffered: { "@type": "Service", name: s.title, description: s.summary },
