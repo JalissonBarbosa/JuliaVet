@@ -13,18 +13,18 @@ no site publicado, ele simplesmente não aparece.
 
 | Informação | Caminho em `site.ts` | Onde aparece | Situação |
 | --- | --- | --- | --- |
-| Nome, cargo e primeiro nome | `name`, `role`, `profession`, `firstName` | Cabeçalho, rodapé, mensagens | Confirmado |
-| Domínio do site | `url` | SEO, sitemap | Provisório |
-| WhatsApp e Instagram | `contact` | Botões, contato, rodapé | Do briefing; falta confirmação dela |
-| Apresentação profissional | `about.title`, `about.paragraphs` | Seção "Sobre" | Proposta; falta aprovação |
-| Formação | `professional.education` | "Sobre", abaixo do texto | Vazio |
-| Experiência | `professional.experience` | "Sobre", abaixo do texto | Vazio |
-| Registro (CRMV) | `professional.crmv` | "Sobre" e rodapé | Vazio |
-| Serviços | `services.items` | Cartões, hero, formulário, WhatsApp | Itens propostos; falta aprovação |
-| Área de atendimento | `services.info.area` | Faixa "Como funciona o atendimento" | Vazio |
-| Horários | `services.info.hours` | Faixa "Como funciona o atendimento" | Vazio |
-| Preços e condições | `services.info.pricing` | Faixa "Como funciona o atendimento" | Vazio |
-| Diferencial veterinário | `vetEye` | Seção escura "O olhar veterinário" | Proposta; falta aprovação |
+| Nome, cargo e primeiro nome | `name`, `role`, `profession`, `firstName` | Cabeçalho, rodapé, mensagens | Aguardando grafia oficial e tratamento ("Dra. Julia") |
+| Domínio do site | `url` | SEO, sitemap | Provisório; recomendado drajulialopes.vet.br, aguardando registro pela cliente |
+| WhatsApp e Instagram | `contact` | Botões, contato, rodapé | WhatsApp confirmado; Instagram @vet.julialopes (questionário, 9.2) |
+| Apresentação profissional | `about.title`, `about.paragraphs` | Seção "Sobre" | Nova versão aprovada por ela; aplicação aguarda grafia do nome e confirmação da experiência |
+| Formação | `professional.education` | "Sobre", abaixo do texto | Vazio até a confirmação documental |
+| Experiência | `professional.experience` | "Sobre", abaixo do texto | Vazio até a confirmação documental |
+| Registro (CRMV) | `professional.crmv`, `professional.showRegistry` | "Sobre" e rodapé | Não exibido, a pedido dela (`showRegistry: false`); não gravar o número |
+| Serviços | `services.items` | Cartões, hero, formulário, WhatsApp | Aprovados; animais silvestres aguardando confirmação |
+| Área de atendimento | `services.info.area` | Faixa "Como funciona o atendimento" | "Goiânia" |
+| Horários | `services.info.hours` | Faixa "Como funciona o atendimento" | Oculto por decisão dela (`hidden: true`) |
+| Preços e condições | `services.info.pricing` | Faixa "Como funciona o atendimento" | Sob consulta pelo WhatsApp; Pix, dinheiro ou cartão parcelado |
+| Diferencial veterinário | `vetEye` | Seção escura "O olhar veterinário" | Aprovado; texto de emergências (opção B) aguardando aprovação |
 | Textos de botões, formulário, avisos | `ui` | Todo o site | Definidos pela equipe |
 
 ### Exemplos de preenchimento
@@ -34,6 +34,7 @@ Os valores abaixo são **apenas ilustrativos do formato**, não dados reais:
 ```ts
 professional: {
   crmv: "CRMV-GO 0000",
+  showRegistry: true, // só com autorização dela
   education: [{ title: "Medicina Veterinária", institution: "Nome da instituição", year: "0000" }],
   experience: "Uma ou duas frases aprovadas por ela.",
 },
@@ -44,6 +45,8 @@ services.info.pricing = { summary: "Ex.: valores informados pelo WhatsApp", deta
 ```
 
 - `summary: null` esconde o bloco. Os blocos da faixa aparecem só quando têm `summary`.
+- `hidden: true` marca um bloco oculto **por decisão da cliente**: ele não aparece nem como marcador na prévia.
+- `showRegistry: false` impede que o CRMV apareça (rodapé, "Sobre" e dados para o Google), mesmo preenchido.
 - Se nenhum dos três estiver preenchido, a faixa "Como funciona o atendimento" inteira some.
 - Divulgação de formação e títulos deve ser exata (Resolução CFMV nº 1.649/2025).
 - Não publicar valores de procedimentos clínicos: o pet sitter não inclui atendimento clínico.
@@ -103,7 +106,7 @@ Para ver as pendências sem rodar o build: `npm run publicacao:verificar`.
 ## Depois de editar
 
 ```bash
-npm test                     # 50 testes, incluindo consistência do conteúdo
+npm test                     # 60 testes, incluindo consistência do conteúdo
 npm run typecheck && npm run lint
 npm run dev                  # conferir no navegador (celular e computador)
 npm run publicacao:verificar # o que ainda falta para publicar

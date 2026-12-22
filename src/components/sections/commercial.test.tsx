@@ -1,34 +1,43 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import type { Professional, ServiceInfo } from "@/config/site";
 
 /**
- * Garante a regra principal da Etapa 2: campo vazio nunca aparece na produção,
- * e aparece como marcador "[...]" apenas em desenvolvimento e prévia.
+ * Regras de exibição dos campos comerciais, testadas com dados controlados
+ * (independentes do conteúdo real em site.ts):
+ * - campo vazio nunca aparece na produção; na prévia aparece como marcador "[...]";
+ * - campo oculto por decisão da cliente nunca aparece, nem como marcador;
+ * - o CRMV só aparece se showRegistry for true.
  */
-async function render(component: "band" | "details", opts: { markers: boolean; fill?: boolean }) {
+const empty = { summary: null, details: [] };
+const emptyInfo: ServiceInfo = { area: empty, hours: empty, pricing: empty };
+const emptyPro: Professional = { crmv: null, showRegistry: true, education: [], experience: null };
+
+async function render(
+  component: "band" | "details" | "footer",
+  opts: { markers: boolean; info?: ServiceInfo; professional?: Professional },
+) {
   vi.resetModules();
   vi.doMock("@/config/publication", () => ({ showReviewMarkers: opts.markers }));
-  if (opts.fill) {
-    const real = await vi.importActual<typeof import("@/config/site")>("@/config/site");
-    vi.doMock("@/config/site", () => ({
-      ...real,
-      site: {
-        ...real.site,
-        professional: { crmv: "CRMV-XX 0000", education: [{ title: "Curso X", year: "2000" }], experience: null },
-        services: {
-          ...real.site.services,
-          info: {
-            area: { summary: "Região de teste", details: ["Detalhe de teste"] },
-            hours: { summary: null, details: [] },
-            pricing: { summary: null, details: [] },
-          },
-        },
-      },
-    }));
+  const real = await vi.importActual<typeof import("@/config/site")>("@/config/site");
+  vi.doMock("@/config/site", () => ({
+    ...real,
+    site: {
+      ...real.site,
+      professional: opts.professional ?? emptyPro,
+      services: { ...real.site.services, info: opts.info ?? emptyInfo },
+    },
+  }));
+  if (component === "band") {
+    const { ServiceInfoBand } = await import("./ServiceInfoBand");
+    return renderToStaticMarkup(<ServiceInfoBand />);
   }
-  const mod = component === "band" ? await import("./ServiceInfoBand") : await import("./ProfessionalDetails");
-  const Cmp = "ServiceInfoBand" in mod ? mod.ServiceInfoBand : mod.ProfessionalDetails;
-  return renderToStaticMarkup(<Cmp />);
+  if (component === "details") {
+    const { ProfessionalDetails } = await import("./ProfessionalDetails");
+    return renderToStaticMarkup(<ProfessionalDetails />);
+  }
+  const { Footer } = await import("@/components/layout/Footer");
+  return renderToStaticMarkup(<Footer />);
 }
 
 afterEach(() => {
@@ -37,11 +46,11 @@ afterEach(() => {
 });
 
 describe("faixa 'Como funciona o atendimento'", () => {
-  it("some por completo na produção enquanto tudo estiver vazio", async () => {
+  it("some por completo na produção quando tudo está vazio", async () => {
     expect(await render("band", { markers: false })).toBe("");
   });
 
-  it("mostra os três marcadores na prévia", async () => {
+  it("mostra os três marcadores na prévia quando tudo está vazio", async () => {
     const html = await render("band", { markers: true });
     expect(html).toContain("[Área de atendimento]");
     expect(html).toContain("[Horários]");
@@ -49,20 +58,43 @@ describe("faixa 'Como funciona o atendimento'", () => {
   });
 
   it("na produção, mostra só os blocos preenchidos", async () => {
-    const html = await render("band", { markers: false, fill: true });
+    const info: ServiceInfo = { ...emptyInfo, area: { summary: "Região de teste", details: ["Detalhe de teste"] } };
+    const html = await render("band", { markers: false, info });
     expect(html).toContain("Região de teste");
     expect(html).toContain("Detalhe de teste");
     expect(html).not.toContain("Horários");
     expect(html).not.toContain("data-review-marker");
   });
+
+  it("bloco oculto por decisão da cliente não aparece nem como marcador na prévia", async () => {
+    const info: ServiceInfo = {
+      area: { summary: "Região de teste", details: [] },
+      hours: { summary: null, details: [], hidden: true },
+      pricing: { summary: "Sob consulta", details: [] },
+    };
+    const html = await render("band", { markers: true, info });
+    expect(html).not.toContain("Horários");
+    expect(html).toContain("Região de teste");
+    expect(html).toContain("Sob consulta");
+  });
+
+  it("usa duas colunas quando só dois blocos aparecem", async () => {
+    const info: ServiceInfo = {
+      area: { summary: "A", details: [] },
+      hours: { summary: null, details: [], hidden: true },
+      pricing: { summary: "B", details: [] },
+    };
+    const html = await render("band", { markers: false, info });
+    expect(html).not.toContain("lg:grid-cols-3");
+  });
 });
 
 describe("formação, experiência e registro no 'Sobre'", () => {
-  it("some por completo na produção enquanto tudo estiver vazio", async () => {
+  it("some por completo na produção quando tudo está vazio", async () => {
     expect(await render("details", { markers: false })).toBe("");
   });
 
-  it("mostra os marcadores na prévia", async () => {
+  it("mostra os marcadores na prévia quando tudo está vazio", async () => {
     const html = await render("details", { markers: true });
     expect(html).toContain("[Formação]");
     expect(html).toContain("[Experiência]");
@@ -70,9 +102,24 @@ describe("formação, experiência e registro no 'Sobre'", () => {
   });
 
   it("na produção, mostra só o que foi preenchido", async () => {
-    const html = await render("details", { markers: false, fill: true });
+    const professional: Professional = {
+      ...emptyPro,
+      crmv: "CRMV-XX 0000",
+      education: [{ title: "Curso X", year: "2000" }],
+    };
+    const html = await render("details", { markers: false, professional });
     expect(html).toContain("Curso X (2000)");
     expect(html).toContain("CRMV-XX 0000");
     expect(html).not.toContain("Experiência");
+  });
+
+  it("não mostra o CRMV quando showRegistry é false, mesmo preenchido e na prévia", async () => {
+    const professional: Professional = { ...emptyPro, crmv: "CRMV-XX 0000", showRegistry: false };
+    const about = await render("details", { markers: true, professional });
+    const footer = await render("footer", { markers: true, professional });
+    expect(about).not.toContain("CRMV-XX 0000");
+    expect(about).not.toContain("Registro profissional");
+    expect(footer).not.toContain("CRMV-XX 0000");
+    expect(footer).not.toContain("Registro profissional");
   });
 });

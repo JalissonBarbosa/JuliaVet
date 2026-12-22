@@ -41,7 +41,7 @@ const jsonLd = {
   sameAs: [site.contact.instagramUrl],
   founder: { "@type": "Person", name: site.name, jobTitle: site.profession },
   ...(site.services.info.area.summary ? { areaServed: site.services.info.area.summary } : {}),
-  ...(site.professional.crmv ? { identifier: site.professional.crmv } : {}),
+  ...(site.professional.showRegistry && site.professional.crmv ? { identifier: site.professional.crmv } : {}),
   makesOffer: site.services.items.map((s) => ({
     "@type": "Offer",
     itemOffered: { "@type": "Service", name: s.title, description: s.summary },

@@ -53,17 +53,48 @@ describe("trava de publicação", () => {
   });
 });
 
-describe("informações comerciais", () => {
-  it("nada é publicado sem a revisão da Júlia: campos vazios enquanto a confirmação estiver pendente", () => {
+describe("informações comerciais (decisões de 21/12/2026)", () => {
+  it("formação e experiência ficam vazias até a confirmação documental", () => {
     if (site.confirmations.informacoesComerciais) return;
-    const { professional } = site;
-    const { area, hours, pricing } = site.services.info;
-    expect(professional.crmv).toBeNull();
-    expect(professional.experience).toBeNull();
-    expect(professional.education).toEqual([]);
-    for (const block of [area, hours, pricing]) {
-      expect(block.summary).toBeNull();
-      expect(block.details).toEqual([]);
-    }
+    expect(site.professional.education).toEqual([]);
+    expect(site.professional.experience).toBeNull();
+  });
+
+  it("o CRMV não é exibido nem gravado na configuração, a pedido da Júlia", () => {
+    expect(site.professional.showRegistry).toBe(false);
+    expect(site.professional.crmv).toBeNull();
+  });
+
+  it("horários ficam ocultos por decisão da cliente", () => {
+    expect(site.services.info.hours.hidden).toBe(true);
+    expect(site.services.info.hours.summary).toBeNull();
+  });
+
+  it("nenhuma confirmação da trava foi liberada nesta etapa", () => {
+    expect(Object.values(site.confirmations).every((v) => v === false)).toBe(true);
+  });
+});
+
+describe("conteúdo aprovado pelo gerente em 21/12/2026", () => {
+  it("área e valores conforme o questionário", () => {
+    expect(site.services.info.area.summary).toBe("Goiânia");
+    expect(site.services.info.pricing.summary).toBe("Valores sob consulta pelo WhatsApp");
+    expect(site.services.info.pricing.details).toEqual(["Pagamento por Pix, dinheiro ou cartão de crédito parcelado"]);
+  });
+
+  it("não cita animais silvestres nem consultas na região metropolitana, ainda pendentes", () => {
+    const text = JSON.stringify(site).toLowerCase();
+    expect(text).not.toContain("silvestre");
+    expect(text).not.toContain("metropolitana");
+  });
+
+  it("usa o Instagram @vet.julialopes, sem voltar ao perfil anterior", () => {
+    expect(site.contact.instagramHandle).toBe("vet.julialopes");
+    expect(site.contact.instagramUrl).toBe("https://www.instagram.com/vet.julialopes/");
+    expect(JSON.stringify(site)).not.toContain("medvet");
+  });
+
+  it("retira do olhar veterinário a orientação para procurar atendimento", () => {
+    expect(site.vetEye.scope.includes.join(" ")).not.toContain("Orientação para procurar");
   });
 });

@@ -11,15 +11,16 @@ export function Footer() {
         <div>
           <p className="font-display text-cream text-3xl">{site.name}</p>
           <p className="mt-2 text-sm">{site.role}</p>
-          {site.professional.crmv ? (
-            <p className="mt-1 text-sm">{site.professional.crmv}</p>
-          ) : (
-            showReviewMarkers && (
-              <p className="mt-1 text-sm">
-                <ReviewMarker label={site.ui.about.registryLabel} tone="dark" />
-              </p>
-            )
-          )}
+          {site.professional.showRegistry &&
+            (site.professional.crmv ? (
+              <p className="mt-1 text-sm">{site.professional.crmv}</p>
+            ) : (
+              showReviewMarkers && (
+                <p className="mt-1 text-sm">
+                  <ReviewMarker label={site.ui.about.registryLabel} tone="dark" />
+                </p>
+              )
+            ))}
         </div>
         <ul className="flex flex-col gap-1 text-[0.95rem] sm:flex-row sm:gap-6">
           <li>

@@ -15,7 +15,10 @@ export function ProfessionalDetails() {
   const items = [
     { label: ui.about.educationLabel, values: education },
     { label: ui.about.experienceLabel, values: professional.experience ? [professional.experience] : [] },
-    { label: ui.about.registryLabel, values: professional.crmv ? [professional.crmv] : [] },
+    // CRMV só entra se a profissional autorizar a exibição (showRegistry)
+    ...(professional.showRegistry
+      ? [{ label: ui.about.registryLabel, values: professional.crmv ? [professional.crmv] : [] }]
+      : []),
   ].filter((item) => item.values.length > 0 || showReviewMarkers);
 
   if (items.length === 0) return null;

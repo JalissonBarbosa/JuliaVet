@@ -7,6 +7,7 @@ import { ReviewMarker } from "@/components/ui/ReviewMarker";
  * Faixa "Como funciona o atendimento" (opção A aprovada na Fase 04):
  * área de atendimento, horários e valores, abaixo dos cartões de serviço.
  * Blocos sem resumo ficam ocultos; sem nenhum preenchido, a faixa inteira some.
+ * Blocos com `hidden: true` (decisão da cliente) nunca aparecem, nem como marcador de revisão.
  */
 export function ServiceInfoBand() {
   const { info } = site.services;
@@ -17,14 +18,14 @@ export function ServiceInfoBand() {
     { key: "hours", icon: "clock", label: t.hoursLabel, data: info.hours },
     { key: "pricing", icon: "wallet", label: t.pricingLabel, data: info.pricing },
   ];
-  const visible = blocks.filter((b) => b.data.summary || showReviewMarkers);
+  const visible = blocks.filter((b) => !b.data.hidden && (b.data.summary || showReviewMarkers));
 
   if (visible.length === 0) return null;
 
   return (
     <div className="border-olive mt-12 border-t-2 pt-8 sm:mt-16">
       <h3 className="text-subtitle text-graphite">{t.title}</h3>
-      <ul className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className={`mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2 ${visible.length >= 3 ? "lg:grid-cols-3" : ""}`}>
         {visible.map((b) => (
           <li key={b.key} className="flex gap-4">
             <span className="bg-sage text-olive-deep grid size-11 shrink-0 place-items-center rounded-full">
