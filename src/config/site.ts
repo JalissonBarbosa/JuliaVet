@@ -105,7 +105,9 @@ const serviceInfo: ServiceInfo = {
   // 8.1, 8.4 e 8.6
   pricing: {
     summary: "Valores sob consulta pelo WhatsApp",
-    details: ["Pagamento por Pix, dinheiro ou cartão de crédito parcelado"],
+    // Formas de pagamento atualizadas pelo responsável do projeto em 26/12/2026 (maquininha com link de pagamento).
+    // Sem desconto ou promoção, como pede o Manual de Publicidade do CFMV.
+    details: ["Dinheiro, Pix ou cartão de crédito, à vista ou parcelado", "Também por link de pagamento"],
   },
 };
 

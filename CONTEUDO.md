@@ -25,7 +25,7 @@ no site publicado, ele simplesmente não aparece.
 | Área de atendimento | `services.info.area` | Bloco "Como agendar" da consulta | Consulta: Goiânia e região; pet sitter: só Goiânia. Pendente: lista de municípios da consulta |
 | Animais atendidos | `services.info.species` | Bloco "Como agendar" da consulta | "Cães e gatos" (questionário complementar 3.6) |
 | Horários | `services.info.hours` | Bloco "Como agendar" da consulta | Oculto por decisão dela (`hidden: true`) |
-| Preços e condições | `services.info.pricing` | Bloco "Como agendar" da consulta | Sob consulta pelo WhatsApp; Pix, dinheiro ou cartão parcelado |
+| Preços e condições | `services.info.pricing` | Bloco "Como agendar" da consulta | Valores sob consulta; dinheiro, Pix ou cartão de crédito, à vista ou parcelado, também por link (26/12/2026) |
 | Textos de botões, formulário, avisos | `ui` | Todo o site | Definidos pela equipe |
 
 ### Exemplos de preenchimento

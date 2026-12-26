@@ -87,7 +87,10 @@ describe("conteúdo aprovado pelo gerente em 21/12/2026", () => {
     expect(site.services.info.area.details).toEqual(["Pet sitter: somente em Goiânia"]);
     expect(site.services.info.species.summary).toBe("Cães e gatos");
     expect(site.services.info.pricing.summary).toBe("Valores sob consulta pelo WhatsApp");
-    expect(site.services.info.pricing.details).toEqual(["Pagamento por Pix, dinheiro ou cartão de crédito parcelado"]);
+    expect(site.services.info.pricing.details).toEqual([
+      "Dinheiro, Pix ou cartão de crédito, à vista ou parcelado",
+      "Também por link de pagamento",
+    ]);
   });
 
   it("não cita animais silvestres (ela não atende) nem consultas na região metropolitana", () => {
