@@ -1,6 +1,6 @@
-# Site Pet Sitter — Júlia Lopes
+# Site Pet Sitter — Dra. Julia Lopes
 
-Landing page institucional para os serviços de pet sitter da médica veterinária Júlia Lopes.
+Landing page institucional para os serviços de pet sitter da médica veterinária Dra. Julia Lopes.
 
 ## Tecnologias
 

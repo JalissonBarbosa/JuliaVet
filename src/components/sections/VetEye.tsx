@@ -41,6 +41,11 @@ export function VetEye() {
                   </li>
                 ))}
               </ul>
+              {vetEye.scope.emergency && (
+                <p className="border-cream/15 text-cream/75 mt-6 max-w-[38rem] border-t pt-5">
+                  {vetEye.scope.emergency}
+                </p>
+              )}
             </div>
             <div className="bg-[#3D453A] p-6 sm:p-8">
               <h3 className="text-xl">{vetEye.scope.excludesTitle}</h3>

@@ -21,7 +21,7 @@ As fotos atuais são provisórias e servem para a apresentação da proposta.
   qualidade (q92, sem subamostragem de cor), na mesma resolução, sem filtros nem retoques.
 - O corte é feito só por CSS (`object-fit: cover` + `object-position`). Os arquivos não foram recortados.
 - Na Vercel, o Next.js gera versões AVIF/WebP em vários tamanhos automaticamente.
-- `fotos-originais/1000433563.jpg` foi recebida e não está em uso: a pessoa da foto não é a Júlia e a bandana mostra
+- `fotos-originais/1000433563.jpg` foi recebida e não está em uso: a pessoa da foto não é a Dra. Julia e a bandana mostra
   um personagem da Disney.
 
 ## Espaços livres
@@ -34,8 +34,8 @@ As fotos atuais são provisórias e servem para a apresentação da proposta.
 
 | Espaço | Proporção | Tamanho mínimo | O que mostrar |
 | --- | --- | --- | --- |
-| Hero | 4:5 vertical | 1200 × 1500 px | Júlia com um animal, ou um animal em destaque |
-| Sobre | 4:5 vertical | 1200 × 1500 px | Júlia, de preferência com um animal |
+| Hero | 4:5 vertical | 1200 × 1500 px | A Dra. Julia com um animal, ou um animal em destaque |
+| Sobre | 4:5 vertical | 1200 × 1500 px | A Dra. Julia, de preferência com um animal |
 | Visitas domiciliares | 3:2 horizontal | 1500 × 1000 px | Animal em casa: comendo, brincando, recebendo carinho |
 | Passeios | 3:2 horizontal | 1500 × 1000 px | Cão na guia, ao ar livre |
 | Galeria | 4:5 vertical ou 1:1 | 1200 px no lado menor | Momentos reais com os animais |

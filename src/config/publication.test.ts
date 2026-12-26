@@ -53,14 +53,19 @@ describe("trava de publicação", () => {
   });
 });
 
-describe("informações comerciais (decisões de 21/12/2026)", () => {
-  it("formação e experiência ficam vazias até a confirmação documental", () => {
-    if (site.confirmations.informacoesComerciais) return;
+describe("informações comerciais (decisões de 21/12 e 26/12/2026)", () => {
+  it("formação fica fora do site, a pedido da Dra. Julia", () => {
     expect(site.professional.education).toEqual([]);
-    expect(site.professional.experience).toBeNull();
+    expect(site.professional.showEducation).toBe(false);
   });
 
-  it("o CRMV não é exibido nem gravado na configuração, a pedido da Júlia", () => {
+  it("experiência aparece só no texto do 'Sobre', sem item separado", () => {
+    expect(site.professional.experience).toBeNull();
+    expect(site.professional.showExperience).toBe(false);
+    expect(site.about.paragraphs[0]).toContain("médica veterinária há 3 anos");
+  });
+
+  it("o CRMV não é exibido nem gravado na configuração, a pedido da Dra. Julia", () => {
     expect(site.professional.showRegistry).toBe(false);
     expect(site.professional.crmv).toBeNull();
   });
@@ -82,7 +87,7 @@ describe("conteúdo aprovado pelo gerente em 21/12/2026", () => {
     expect(site.services.info.pricing.details).toEqual(["Pagamento por Pix, dinheiro ou cartão de crédito parcelado"]);
   });
 
-  it("não cita animais silvestres nem consultas na região metropolitana, ainda pendentes", () => {
+  it("não cita animais silvestres (ela não atende) nem consultas na região metropolitana", () => {
     const text = JSON.stringify(site).toLowerCase();
     expect(text).not.toContain("silvestre");
     expect(text).not.toContain("metropolitana");
@@ -96,5 +101,24 @@ describe("conteúdo aprovado pelo gerente em 21/12/2026", () => {
 
   it("retira do olhar veterinário a orientação para procurar atendimento", () => {
     expect(site.vetEye.scope.includes.join(" ")).not.toContain("Orientação para procurar");
+  });
+});
+
+describe("respostas complementares da Dra. Julia (26/12/2026)", () => {
+  it("usa a grafia Dra. Julia, sem acento, em todo o conteúdo", () => {
+    expect(site.name).toBe("Dra. Julia Lopes");
+    expect(site.firstName).toBe("Dra. Julia");
+    expect(site.about.title).toBe("Prazer, eu sou a Dra. Julia.");
+    expect(JSON.stringify(site)).not.toContain("Júlia");
+  });
+
+  it("mostra o texto de emergências aprovado, mantendo consultas fora do pet sitter", () => {
+    expect(site.vetEye.scope.emergency).toContain("aviso o tutor na hora");
+    expect(site.vetEye.scope.emergency).toContain("combinado à parte");
+    expect(site.vetEye.scope.excludes).toContain("Consultas");
+  });
+
+  it("mantém o domínio provisório até o registro pela Dra. Julia", () => {
+    expect(site.url).toBe(PROVISIONAL_URL);
   });
 });

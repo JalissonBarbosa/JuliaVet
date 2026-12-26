@@ -6,25 +6,25 @@ As fotos têm guia próprio: [`FOTOS.md`](FOTOS.md).
 
 ## Regra principal
 
-**Preencha somente com informações confirmadas pela doutora Júlia.** Campo vazio não é erro:
+**Preencha somente com informações confirmadas pela Dra. Julia.** Campo vazio não é erro:
 no site publicado, ele simplesmente não aparece.
 
 ## Onde fica cada informação
 
 | Informação | Caminho em `site.ts` | Onde aparece | Situação |
 | --- | --- | --- | --- |
-| Nome, cargo e primeiro nome | `name`, `role`, `profession`, `firstName` | Cabeçalho, rodapé, mensagens | Aguardando grafia oficial e tratamento ("Dra. Julia") |
-| Domínio do site | `url` | SEO, sitemap | Provisório; recomendado drajulialopes.vet.br, aguardando registro pela cliente |
+| Nome, cargo e primeiro nome | `name`, `personName`, `honorific`, `role`, `profession`, `firstName` | Cabeçalho, rodapé, mensagens, dados para o Google | "Dra. Julia Lopes", sem acento (confirmado em 26/12/2026) |
+| Domínio do site | `url` | SEO, sitemap | Provisório. Ela escolheu drajulialopes.vet.br; trocar só depois do registro em nome dela e da configuração na Vercel |
 | WhatsApp e Instagram | `contact` | Botões, contato, rodapé | WhatsApp confirmado; Instagram @vet.julialopes (questionário, 9.2) |
-| Apresentação profissional | `about.title`, `about.paragraphs` | Seção "Sobre" | Nova versão aprovada por ela; aplicação aguarda grafia do nome e confirmação da experiência |
-| Formação | `professional.education` | "Sobre", abaixo do texto | Vazio até a confirmação documental |
-| Experiência | `professional.experience` | "Sobre", abaixo do texto | Vazio até a confirmação documental |
+| Apresentação profissional | `about.title`, `about.paragraphs` | Seção "Sobre" | Versão aprovada por ela, com "há 3 anos" (atualizar o número de anos quando mudar) |
+| Formação | `professional.education`, `professional.showEducation` | "Sobre", abaixo do texto | Fora do site, a pedido dela (`showEducation: false`) |
+| Experiência | `professional.experience`, `professional.showExperience` | "Sobre", abaixo do texto | Citada no texto do "Sobre"; item separado oculto (`showExperience: false`) |
 | Registro (CRMV) | `professional.crmv`, `professional.showRegistry` | "Sobre" e rodapé | Não exibido, a pedido dela (`showRegistry: false`); não gravar o número |
-| Serviços | `services.items` | Cartões, hero, formulário, WhatsApp | Aprovados; animais silvestres aguardando confirmação |
+| Serviços | `services.items` | Cartões, hero, formulário, WhatsApp | Aprovados; ela não atende animais silvestres |
 | Área de atendimento | `services.info.area` | Faixa "Como funciona o atendimento" | "Goiânia" |
 | Horários | `services.info.hours` | Faixa "Como funciona o atendimento" | Oculto por decisão dela (`hidden: true`) |
 | Preços e condições | `services.info.pricing` | Faixa "Como funciona o atendimento" | Sob consulta pelo WhatsApp; Pix, dinheiro ou cartão parcelado |
-| Diferencial veterinário | `vetEye` | Seção escura "O olhar veterinário" | Aprovado; texto de emergências (opção B) aguardando aprovação |
+| Diferencial veterinário | `vetEye` | Seção escura "O olhar veterinário" | Aprovado, com o texto de emergências (`scope.emergency`) aprovado em 26/12/2026 |
 | Textos de botões, formulário, avisos | `ui` | Todo o site | Definidos pela equipe |
 
 ### Exemplos de preenchimento
@@ -47,6 +47,7 @@ services.info.pricing = { summary: "Ex.: valores informados pelo WhatsApp", deta
 - `summary: null` esconde o bloco. Os blocos da faixa aparecem só quando têm `summary`.
 - `hidden: true` marca um bloco oculto **por decisão da cliente**: ele não aparece nem como marcador na prévia.
 - `showRegistry: false` impede que o CRMV apareça (rodapé, "Sobre" e dados para o Google), mesmo preenchido.
+- `showEducation: false` e `showExperience: false` fazem o mesmo com formação e experiência: não aparecem nem como marcador.
 - Se nenhum dos três estiver preenchido, a faixa "Como funciona o atendimento" inteira some.
 - Divulgação de formação e títulos deve ser exata (Resolução CFMV nº 1.649/2025).
 - Não publicar valores de procedimentos clínicos: o pet sitter não inclui atendimento clínico.
@@ -93,11 +94,11 @@ A produção só é gerada quando `url` não é mais o domínio provisório e to
 
 | Item | Marcar `true` quando |
 | --- | --- |
-| `textoSobre` | A Júlia aprovar o texto do "Sobre" |
-| `itensDosServicos` | A Júlia aprovar os itens de cada serviço |
-| `escopoVeterinario` | A Júlia aprovar "o que acrescenta" e "o que não faz parte" |
+| `textoSobre` | A Dra. Julia aprovar o texto do "Sobre" |
+| `itensDosServicos` | A Dra. Julia aprovar os itens de cada serviço |
+| `escopoVeterinario` | A Dra. Julia aprovar "o que acrescenta" e "o que não faz parte" |
 | `informacoesComerciais` | Formação, experiência, CRMV, área, horários e preços estiverem revisados (vazios só por decisão dela) |
-| `contatos` | A Júlia confirmar WhatsApp e Instagram |
+| `contatos` | A Dra. Julia confirmar WhatsApp e Instagram |
 | `autorizacaoDasFotos` | Houver autorização de uso das fotos dela e dos animais e tutores |
 | `fotosDefinitivas` | As fotos definitivas forem aplicadas (última etapa) |
 
@@ -106,7 +107,7 @@ Para ver as pendências sem rodar o build: `npm run publicacao:verificar`.
 ## Depois de editar
 
 ```bash
-npm test                     # 60 testes, incluindo consistência do conteúdo
+npm test                     # 65 testes, incluindo consistência do conteúdo
 npm run typecheck && npm run lint
 npm run dev                  # conferir no navegador (celular e computador)
 npm run publicacao:verificar # o que ainda falta para publicar

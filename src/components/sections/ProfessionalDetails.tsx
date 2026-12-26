@@ -5,6 +5,7 @@ import { ReviewMarker } from "@/components/ui/ReviewMarker";
 /**
  * Formação, experiência e registro profissional, exibidos no "Sobre".
  * Campos vazios ficam ocultos; sem nenhum campo preenchido, o bloco inteiro some.
+ * Campos desativados pela profissional (show* = false) não aparecem nem como marcador de revisão.
  */
 export function ProfessionalDetails() {
   const { professional, ui } = site;
@@ -13,8 +14,11 @@ export function ProfessionalDetails() {
   );
 
   const items = [
-    { label: ui.about.educationLabel, values: education },
-    { label: ui.about.experienceLabel, values: professional.experience ? [professional.experience] : [] },
+    // Formação e experiência só entram se a profissional autorizar (showEducation / showExperience)
+    ...(professional.showEducation ? [{ label: ui.about.educationLabel, values: education }] : []),
+    ...(professional.showExperience
+      ? [{ label: ui.about.experienceLabel, values: professional.experience ? [professional.experience] : [] }]
+      : []),
     // CRMV só entra se a profissional autorizar a exibição (showRegistry)
     ...(professional.showRegistry
       ? [{ label: ui.about.registryLabel, values: professional.crmv ? [professional.crmv] : [] }]

@@ -7,11 +7,19 @@ import type { Professional, ServiceInfo } from "@/config/site";
  * (independentes do conteúdo real em site.ts):
  * - campo vazio nunca aparece na produção; na prévia aparece como marcador "[...]";
  * - campo oculto por decisão da cliente nunca aparece, nem como marcador;
- * - o CRMV só aparece se showRegistry for true.
+ * - o CRMV só aparece se showRegistry for true;
+ * - formação e experiência só aparecem se showEducation / showExperience forem true.
  */
 const empty = { summary: null, details: [] };
 const emptyInfo: ServiceInfo = { area: empty, hours: empty, pricing: empty };
-const emptyPro: Professional = { crmv: null, showRegistry: true, education: [], experience: null };
+const emptyPro: Professional = {
+  crmv: null,
+  showRegistry: true,
+  education: [],
+  showEducation: true,
+  experience: null,
+  showExperience: true,
+};
 
 async function render(
   component: "band" | "details" | "footer",
@@ -121,5 +129,17 @@ describe("formação, experiência e registro no 'Sobre'", () => {
     expect(about).not.toContain("Registro profissional");
     expect(footer).not.toContain("CRMV-XX 0000");
     expect(footer).not.toContain("Registro profissional");
+  });
+
+  it("não mostra formação nem experiência desativadas, mesmo preenchidas e na prévia", async () => {
+    const professional: Professional = {
+      ...emptyPro,
+      showRegistry: false,
+      education: [{ title: "Curso X", year: "2000" }],
+      showEducation: false,
+      experience: "Texto de experiência",
+      showExperience: false,
+    };
+    expect(await render("details", { markers: true, professional })).toBe("");
   });
 });

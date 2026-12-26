@@ -40,10 +40,10 @@ describe("textos centralizados", () => {
 
   it("preenchem o nome nas mensagens do WhatsApp", () => {
     expect(fill(site.ui.services.whatsappMessage, { ...nameVars, service: "passeios" })).toBe(
-      "Olá, Júlia! Vim pelo site e gostaria de saber mais sobre passeios.",
+      "Olá, Dra. Julia! Vim pelo site e gostaria de saber mais sobre passeios.",
     );
     expect(decodeURIComponent(whatsappLink().split("text=")[1])).toBe(
-      "Olá, Júlia! Vim pelo site e gostaria de saber mais sobre o pet sitter.",
+      "Olá, Dra. Julia! Vim pelo site e gostaria de saber mais sobre o pet sitter.",
     );
   });
 });

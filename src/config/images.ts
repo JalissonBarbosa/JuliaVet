@@ -27,7 +27,7 @@ export type ImageSlot = ImageAsset & {
 
 export const images = {
   hero: {
-    role: "Hero: primeira foto do site. Ideal: Júlia com um animal, ou um animal em destaque.",
+    role: "Hero: primeira foto do site. Ideal: a Dra. Julia com um animal, ou um animal em destaque.",
     ratio: "4:5",
     // Origem: fotos-originais/1000434146.png (convertida para JPG q92, mesma resolução)
     src: "/images/hero/hero.jpg",
@@ -35,11 +35,11 @@ export const images = {
     position: "50% 8%",
   },
   about: {
-    role: "Sobre a profissional: foto da Júlia, de preferência com um animal.",
+    role: "Sobre a profissional: foto da Dra. Julia, de preferência com um animal.",
     ratio: "4:5",
     // Origem: fotos-originais/1000434482.jpg
     src: "/images/sobre/sobre.jpg",
-    alt: "Júlia Lopes, médica veterinária, segurando no colo um cachorro de focinho grisalho",
+    alt: "Dra. Julia Lopes, médica veterinária, segurando no colo um cachorro de focinho grisalho",
     position: "50% 30%",
   },
   visitas: {
@@ -51,7 +51,7 @@ export const images = {
     position: "50% 52%",
   },
   passeios: {
-    role: "Serviço de passeios: cão na guia, ao ar livre, de preferência com a Júlia.",
+    role: "Serviço de passeios: cão na guia, ao ar livre, de preferência com a Dra. Julia.",
     ratio: "3:2",
     // Origem: fotos-originais/1000434429.jpg
     src: "/images/servicos/passeios.jpg",

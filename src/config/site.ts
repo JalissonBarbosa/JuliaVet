@@ -4,7 +4,7 @@
  * Todos os textos, contatos e informações comerciais ficam neste arquivo.
  * As fotos ficam em images.ts. Os componentes apenas leem estes dados.
  *
- * Itens marcados com "PENDENTE" dependem de confirmação da Júlia.
+ * Itens marcados com "PENDENTE" dependem de confirmação da Dra. Julia.
  * Guia de edição: CONTEUDO.md, na raiz do projeto.
  *
  * Modelos de texto aceitam variáveis entre chaves, preenchidas pelo site:
@@ -23,7 +23,7 @@ export type ServiceId = "visitas" | "passeios";
 /* ---------------------------------------------------------------
  * INFORMAÇÕES COMERCIAIS (Fase 04)
  * Tudo começa vazio. Campo vazio = bloco oculto no site publicado.
- * Preencha SOMENTE com informações confirmadas pela Júlia.
+ * Preencha SOMENTE com informações confirmadas pela Dra. Julia.
  * ------------------------------------------------------------- */
 
 export type Education = {
@@ -51,8 +51,12 @@ export type Professional = {
   showRegistry: boolean;
   /** Formação acadêmica e cursos que ela quiser divulgar */
   education: Education[];
+  /** false = a formação não aparece no site, nem como marcador de revisão */
+  showEducation: boolean;
   /** Experiência profissional, em uma ou duas frases */
   experience: string | null;
+  /** false = o item "Experiência" não aparece no site, nem como marcador de revisão */
+  showExperience: boolean;
 };
 
 export type ServiceInfo = {
@@ -65,21 +69,25 @@ export type ServiceInfo = {
 };
 
 /**
- * Formação e experiência: PENDENTE de confirmação documental (gerente, 21/12/2026). Manter vazio.
- * CRMV: a Júlia pediu para não exibir o número (questionário, item 3.6). Não gravar o número aqui.
+ * Respostas complementares da Dra. Julia (26/12/2026):
+ * - Formação: ela pediu para não colocar no site. Manter vazio e oculto.
+ * - Experiência: confirmada como "há 3 anos" e citada no texto do "Sobre"; o item separado fica oculto.
+ * - CRMV: ela pediu para não exibir o número (questionário, item 3.6). Não gravar o número aqui.
  */
 const professional: Professional = {
   crmv: null,
   showRegistry: false,
   education: [],
+  showEducation: false,
   experience: null,
+  showExperience: false,
 };
 
-/** Respostas do questionário da Júlia (seções 6 a 8), aprovadas pelo gerente em 21/12/2026. */
+/** Respostas do questionário da Dra. Julia (seções 6 a 8), aprovadas pelo gerente em 21/12/2026. */
 const serviceInfo: ServiceInfo = {
   // 6.1 e 6.4. Região metropolitana (só consultas) fica fora desta versão, por decisão do gerente.
   area: { summary: "Goiânia", details: [] },
-  // 7.6: a Júlia pediu para não mostrar horários.
+  // 7.6: a Dra. Julia pediu para não mostrar horários.
   hours: { summary: null, details: [], hidden: true },
   // 8.1, 8.4 e 8.6
   pricing: {
@@ -90,7 +98,7 @@ const serviceInfo: ServiceInfo = {
 
 /**
  * TRAVA DE PUBLICAÇÃO
- * Cada item precisa ser marcado como true, após confirmação da Júlia,
+ * Cada item precisa ser marcado como true, na aprovação final da Dra. Julia sobre a versão completa,
  * antes de gerar a versão de produção. Desenvolvimento e prévia não são bloqueados.
  */
 export type Confirmations = {
@@ -129,7 +137,7 @@ const services = [
     icon: "house",
     title: "Visitas domiciliares",
     summary: "Para quando você precisa se ausentar e quer que seu pet continue em casa, no ambiente dele.",
-    /** Aprovados pela Júlia (questionário, seção 4). Animais silvestres: aguardando confirmação, não incluir. */
+    /** Aprovados pela Dra. Julia (questionário, seção 4). Animais silvestres: ela confirmou que não atende (26/12/2026). */
     includes: [
       "Alimentação e água fresca, conforme suas orientações",
       "Higiene do espaço, caixa de areia ou tapete higiênico",
@@ -145,7 +153,7 @@ const services = [
     icon: "footprints",
     title: "Passeios",
     summary: "Para gastar energia, explorar cheiros novos e manter a saúde física e emocional do seu cão.",
-    /** Aprovados pela Júlia (questionário, seção 4). */
+    /** Aprovados pela Dra. Julia (questionário, seção 4). */
     includes: [
       "Ritmo adaptado à idade, ao porte e à energia do cão",
       "Condução segura, com atenção ao ambiente",
@@ -157,19 +165,26 @@ const services = [
 ] as const;
 
 export const site = {
-  /** PENDENTE: domínio definitivo. Recomendado drajulialopes.vet.br; aguardando decisão e registro pela Júlia. */
+  /**
+   * PENDENTE: domínio definitivo. A Dra. Julia escolheu drajulialopes.vet.br (26/12/2026).
+   * O registro é feito por ela, em nome dela; trocar este valor só depois do registro e da configuração na Vercel.
+   */
   url: PROVISIONAL_URL as string,
-  name: "Júlia Lopes",
-  /** Como o nome aparece nas mensagens ("Olá, Júlia!") */
-  firstName: "Júlia",
+  /** Grafia confirmada pela Dra. Julia em 26/12/2026: sem acento, com "Dra." */
+  name: "Dra. Julia Lopes",
+  /** Nome sem o tratamento, usado nos dados para o Google */
+  personName: "Julia Lopes",
+  honorific: "Dra.",
+  /** Como o nome aparece nas mensagens ("Olá, Dra. Julia!") */
+  firstName: "Dra. Julia",
   profession: "Médica veterinária",
   role: "Médica veterinária e pet sitter",
   locale: "pt_BR",
 
   seo: {
-    title: "Júlia Lopes | Pet sitter e médica veterinária",
+    title: "Dra. Julia Lopes | Pet sitter e médica veterinária",
     /** Nome usado nos dados estruturados do Google */
-    businessName: "Júlia Lopes | Pet sitter",
+    businessName: "Dra. Julia Lopes | Pet sitter",
     description:
       "Visitas domiciliares e passeios para cães e gatos com o olhar atento de uma médica veterinária. Cuidado individualizado, respeito à rotina e carinho.",
     keywords: [
@@ -186,7 +201,7 @@ export const site = {
     whatsappNumber: "5562983462008",
     whatsappDisplay: "(62) 98346-2008",
     whatsappGreeting: "Olá, {firstName}! Vim pelo site e gostaria de saber mais sobre o pet sitter.",
-    /** @vet.julialopes: perfil informado pela Júlia no questionário (9.2), adotado pelo gerente em 21/12/2026 */
+    /** @vet.julialopes: perfil informado pela Dra. Julia no questionário (9.2), adotado pelo gerente em 21/12/2026 */
     instagramHandle: "vet.julialopes",
     instagramUrl: "https://www.instagram.com/vet.julialopes/",
   },
@@ -208,14 +223,13 @@ export const site = {
   },
 
   about: {
-    title: "Prazer, eu sou a Júlia.",
+    title: "Prazer, eu sou a Dra. Julia.",
     /**
-     * PENDENTE: a Júlia aprovou uma versão com o título "Prazer, eu sou a Dra. Julia." e a primeira frase
-     * "Sou médica veterinária com anos de experiência em atendimento e cuidados emergenciais."
-     * Aguardando a grafia oficial do nome e a confirmação documental da experiência (ver relatório de 21/12/2026).
+     * Texto aprovado pela Dra. Julia no questionário (seção 2), com o tempo de experiência confirmado
+     * em 26/12/2026 ("há 3 anos"). Atualizar o número de anos quando mudar.
      */
     paragraphs: [
-      "Sou médica veterinária e escolhi trabalhar perto dos animais também fora do consultório. Como pet sitter, levo para dentro da sua casa o mesmo cuidado e a mesma atenção que aprendi na formação.",
+      "Sou médica veterinária há 3 anos, com experiência em atendimento e cuidados emergenciais. Como pet sitter, levo para dentro da sua casa o mesmo cuidado e a mesma atenção que aprendi na formação.",
       "Cada animal tem seu jeito, seus horários e suas manias. Antes do primeiro atendimento, conversamos sobre a rotina do seu pet para que a sua ausência mude o mínimo possível o dia dele.",
     ],
     image: images.about,
@@ -246,8 +260,8 @@ export const site = {
       },
     ],
     /**
-     * Aprovado pela Júlia (seção 5), sem o item de orientação para procurar atendimento.
-     * PENDENTE: texto sobre emergências (opção B), aguardando aprovação dela.
+     * Aprovado pela Dra. Julia (seção 5), sem o item de orientação para procurar atendimento.
+     * Texto sobre emergências aprovado por ela em 26/12/2026.
      */
     scope: {
       includesTitle: "O que o olhar veterinário acrescenta",
@@ -255,6 +269,9 @@ export const site = {
         "Observação atenta do bem-estar a cada visita ou passeio",
         "Aviso imediato ao tutor se algo parecer fora do normal",
       ],
+      /** Conduta em caso de mal-estar durante o atendimento, exibida abaixo da lista */
+      emergency:
+        "Se o animal passar mal durante a visita ou o passeio, aviso o tutor na hora. Se for preciso, faço o atendimento veterinário, combinado à parte, ou levo o animal a uma clínica parceira ou à escolhida pelo tutor.",
       excludesTitle: "O que não faz parte do pet sitter",
       excludes: ["Consultas", "Diagnósticos", "Procedimentos clínicos"],
     },

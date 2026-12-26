@@ -39,7 +39,12 @@ const jsonLd = {
   url: site.url,
   telephone: `+${site.contact.whatsappNumber}`,
   sameAs: [site.contact.instagramUrl],
-  founder: { "@type": "Person", name: site.name, jobTitle: site.profession },
+  founder: {
+    "@type": "Person",
+    name: site.personName,
+    honorificPrefix: site.honorific,
+    jobTitle: site.profession,
+  },
   ...(site.services.info.area.summary ? { areaServed: site.services.info.area.summary } : {}),
   ...(site.professional.showRegistry && site.professional.crmv ? { identifier: site.professional.crmv } : {}),
   makesOffer: site.services.items.map((s) => ({
