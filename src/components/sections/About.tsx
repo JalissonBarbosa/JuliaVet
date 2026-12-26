@@ -2,6 +2,7 @@ import { site } from "@/config/site";
 import { fill } from "@/lib/text";
 import { OrganicImage } from "@/components/ui/OrganicImage";
 import { InstagramIcon } from "@/components/ui/icons";
+import { PendingApproval } from "@/components/ui/PendingApproval";
 import { ProfessionalDetails } from "./ProfessionalDetails";
 
 export function About() {
@@ -28,6 +29,7 @@ export function About() {
               <p key={p.slice(0, 24)}>{p}</p>
             ))}
           </div>
+          <PendingApproval area="about" className="mt-4" />
           <ProfessionalDetails />
           <a
             href={contact.instagramUrl}

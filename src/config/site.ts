@@ -59,6 +59,13 @@ export type Professional = {
   showExperience: boolean;
 };
 
+/**
+ * REVISÃO NA PRÉVIA (diretriz do gerente de 26/12/2026)
+ * Cada chave marca, só na prévia, um texto que aguarda a Dra. Julia. Texto do marcador = valor; null = sem marcador.
+ * Quando ela aprovar um texto, troque o valor por null. Na produção os marcadores nunca aparecem.
+ */
+export type PendingArea = "hero" | "consultation" | "includes" | "area" | "about" | "petSitter" | "emergency" | "why";
+
 export type ServiceInfo = {
   /** Área de atendimento (bairros, cidades, deslocamento) */
   area: InfoBlock;
@@ -116,6 +123,17 @@ export type Confirmations = {
   autorizacaoDasFotos: boolean;
   /** Fotos definitivas aplicadas (última etapa do projeto) */
   fotosDefinitivas: boolean;
+};
+
+const pendingApproval: Record<PendingArea, string | null> = {
+  hero: "Texto aguardando aprovação da Dra. Julia",
+  consultation: "Texto e benefícios aguardando aprovação da Dra. Julia",
+  includes: "Lista de serviços aguardando confirmação da Dra. Julia",
+  area: "Aguardando a lista de municípios e as condições de deslocamento",
+  about: "Texto aguardando aprovação da Dra. Julia",
+  petSitter: "Texto aguardando aprovação da Dra. Julia",
+  emergency: "Confirmar com a Dra. Julia no novo contexto do site",
+  why: "Texto aguardando aprovação da Dra. Julia",
 };
 
 const confirmations: Confirmations = {
@@ -351,6 +369,18 @@ export const site = {
 
   /** Trava de publicação: ver confirmations, acima */
   confirmations,
+
+  /** Marcadores de revisão da prévia: ver pendingApproval, acima */
+  review: {
+    pendingApproval,
+    /**
+     * CRMV: a decisão de ocultar está em reavaliação (gerente, 26/12/2026). O Manual de Publicidade do CFMV,
+     * divulgado pelo CRMV-GO em nov/2026, pede nome completo e número do CRMV em local de destaque do site.
+     * true = a prévia mostra um marcador no lugar do CRMV. Não gravar o número antes da confirmação.
+     */
+    registryPending: true,
+    registryPendingLabel: "CRMV: exibição em análise (Manual de Publicidade)",
+  },
 
   /** Textos de interface: botões, rótulos, mensagens e avisos */
   ui: {

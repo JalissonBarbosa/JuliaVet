@@ -3,6 +3,7 @@ import { allServices, nameVars, site, whatsappLink } from "@/config/site";
 import { fill } from "@/lib/text";
 import { ButtonLink } from "@/components/ui/Button";
 import { OrganicImage } from "@/components/ui/OrganicImage";
+import { PendingApproval } from "@/components/ui/PendingApproval";
 import { Icon, WhatsAppIcon } from "@/components/ui/icons";
 
 /** Cores dos ícones no cartão de serviços: a consulta em destaque, depois o pet sitter */
@@ -18,6 +19,7 @@ export function Hero() {
     >
       <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-5 sm:gap-14 sm:px-8 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-7">
+          <PendingApproval area="hero" className="mb-4" />
           <h1 id="hero-titulo" className="animate-rise text-display text-graphite max-w-[15ch]">
             {hero.title}
           </h1>

@@ -126,6 +126,22 @@ describe("novo foco: consulta domiciliar (26/12/2026)", () => {
   });
 });
 
+describe("revisão do gerente (26/12/2026)", () => {
+  it("todos os textos novos estão marcados como aguardando a Dra. Julia na prévia", () => {
+    const areas = ["hero", "consultation", "includes", "area", "about", "petSitter", "emergency", "why"] as const;
+    for (const a of areas) expect(site.review.pendingApproval[a]).toBeTruthy();
+  });
+
+  it("a decisão de ocultar o CRMV segue em análise, sem número gravado", () => {
+    expect(site.review.registryPending).toBe(true);
+    expect(site.professional.crmv).toBeNull();
+  });
+
+  it("não anuncia desconto, gratuidade ou promoção", () => {
+    expect(JSON.stringify(site).toLowerCase()).not.toMatch(/desconto|grátis|gratuit|promoç/);
+  });
+});
+
 describe("respostas complementares da Dra. Julia (26/12/2026)", () => {
   it("usa a grafia Dra. Julia, sem acento, em todo o conteúdo", () => {
     expect(site.name).toBe("Dra. Julia Lopes");

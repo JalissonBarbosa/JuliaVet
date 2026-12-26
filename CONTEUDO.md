@@ -27,7 +27,16 @@ no site publicado, ele simplesmente não aparece.
 | Preços e condições | `services.info.pricing` | Bloco "Como agendar" da consulta | Sob consulta pelo WhatsApp; Pix, dinheiro ou cartão parcelado |
 | Textos de botões, formulário, avisos | `ui` | Todo o site | Definidos pela equipe |
 
-### Exemplos de preenchimento
+### Marcadores de revisão na prévia (26/12/2026)
+
+Por diretriz do gerente, a prévia identifica os textos que aguardam a Dra. Julia. Eles ficam em `review.pendingApproval`, em `site.ts`:
+
+- cada chave (`hero`, `consultation`, `includes`, `area`, `about`, `petSitter`, `emergency`, `why`) mostra um aviso tracejado na seção correspondente;
+- quando ela aprovar um texto, troque o valor da chave por `null` e o aviso some;
+- `review.registryPending: true` mostra, no lugar do CRMV, o aviso "CRMV: exibição em análise". A decisão sobre exibir o CRMV depende da revisão do Manual de Publicidade;
+- os avisos nunca aparecem na produção, e `SITE_REVIEW_MARKERS=0` os esconde na prévia.
+
+## Exemplos de preenchimento
 
 Os valores abaixo são **apenas ilustrativos do formato**, não dados reais:
 
@@ -107,7 +116,7 @@ Para ver as pendências sem rodar o build: `npm run publicacao:verificar`.
 ## Depois de editar
 
 ```bash
-npm test                     # 68 testes, incluindo consistência do conteúdo
+npm test                     # 72 testes, incluindo consistência do conteúdo
 npm run typecheck && npm run lint
 npm run dev                  # conferir no navegador (celular e computador)
 npm run publicacao:verificar # o que ainda falta para publicar

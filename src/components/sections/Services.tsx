@@ -5,6 +5,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { OrganicImage } from "@/components/ui/OrganicImage";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Icon, WhatsAppIcon } from "@/components/ui/icons";
+import { PendingApproval } from "@/components/ui/PendingApproval";
 
 const tones = [
   { panel: "bg-sage", chip: "bg-olive-deep text-cream", check: "text-olive-deep" },
@@ -18,6 +19,7 @@ export function Services() {
     <section id="pet-sitter" aria-labelledby="pet-sitter-titulo" className="section-y scroll-mt-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading id="pet-sitter-titulo" title={services.title} intro={services.intro} />
+        <PendingApproval area="petSitter" className="mt-4" />
 
         <div className="mt-12 grid gap-6 sm:mt-16 lg:grid-cols-2 lg:gap-8">
           {services.items.map((service, i) => {
@@ -82,6 +84,7 @@ export function Services() {
         </div>
 
         <p className="border-olive text-graphite/80 mt-10 max-w-3xl border-l-2 pl-5 sm:mt-12">{services.emergency}</p>
+        <PendingApproval area="emergency" className="mt-3 pl-5" />
       </div>
     </section>
   );

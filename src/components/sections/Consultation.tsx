@@ -3,6 +3,7 @@ import { nameVars, site, whatsappLink } from "@/config/site";
 import { fill } from "@/lib/text";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon, WhatsAppIcon } from "@/components/ui/icons";
+import { PendingApproval } from "@/components/ui/PendingApproval";
 import { ServiceInfoBand } from "./ServiceInfoBand";
 
 /**
@@ -26,6 +27,7 @@ export function Consultation() {
               {consultation.sectionTitle}
             </h2>
             <p className="text-lead text-cream/75 mt-6">{consultation.intro}</p>
+            <PendingApproval area="consultation" tone="dark" className="mt-4" />
           </div>
 
           <ul className="mt-12 grid gap-10 sm:mt-16 md:grid-cols-3 md:gap-8">
@@ -43,6 +45,7 @@ export function Consultation() {
           <div className="bg-cream/12 mt-14 grid gap-px overflow-hidden rounded-[2rem] sm:mt-20 md:grid-cols-[1.4fr_1fr]">
             <div className="bg-[#3D453A] p-6 sm:p-8">
               <h3 className="text-xl">{consultation.includesTitle}</h3>
+              <PendingApproval area="includes" tone="dark" className="mt-3" />
               <p className="text-cream/75 mt-3 max-w-md">{consultation.summary}</p>
               <ul className="border-cream/15 mt-6 flex flex-col gap-4 border-t pt-6 text-[1.05rem]">
                 {consultation.includes.map((item) => (
@@ -55,6 +58,7 @@ export function Consultation() {
             </div>
             <div className="flex flex-col bg-[#3D453A] p-6 sm:p-8">
               <h3 className="text-xl">{consultation.infoTitle}</h3>
+              <PendingApproval area="area" tone="dark" className="mt-3" />
               <ServiceInfoBand />
               <div className="mt-auto pt-7">
                 <ButtonLink

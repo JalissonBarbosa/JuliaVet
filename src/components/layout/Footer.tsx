@@ -21,6 +21,11 @@ export function Footer() {
                 </p>
               )
             ))}
+          {!site.professional.showRegistry && site.review.registryPending && showReviewMarkers && (
+            <p className="mt-2 text-sm">
+              <ReviewMarker label={site.review.registryPendingLabel} tone="dark" />
+            </p>
+          )}
         </div>
         <ul className="flex flex-col gap-1 text-[0.95rem] sm:flex-row sm:gap-6">
           <li>

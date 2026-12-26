@@ -1,5 +1,6 @@
 import { site } from "@/config/site";
 import { Icon } from "@/components/ui/icons";
+import { PendingApproval } from "@/components/ui/PendingApproval";
 
 export function WhyChoose() {
   const { why } = site;
@@ -9,6 +10,7 @@ export function WhyChoose() {
         <h2 id="porque-titulo" className="text-title text-graphite max-w-xl">
           {why.title}
         </h2>
+        <PendingApproval area="why" className="mt-4" />
 
         <ul className="mt-12 grid gap-x-10 gap-y-12 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4">
           {why.items.map((item) => (

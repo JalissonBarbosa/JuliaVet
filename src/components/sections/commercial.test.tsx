@@ -23,7 +23,7 @@ const emptyPro: Professional = {
 
 async function render(
   component: "band" | "details" | "footer",
-  opts: { markers: boolean; info?: ServiceInfo; professional?: Professional },
+  opts: { markers: boolean; info?: ServiceInfo; professional?: Professional; registryPending?: boolean },
 ) {
   vi.resetModules();
   vi.doMock("@/config/publication", () => ({ showReviewMarkers: opts.markers }));
@@ -33,6 +33,7 @@ async function render(
     site: {
       ...real.site,
       professional: opts.professional ?? emptyPro,
+      review: { ...real.site.review, registryPending: opts.registryPending ?? false },
       services: { ...real.site.services, info: opts.info ?? emptyInfo },
     },
   }));
@@ -130,6 +131,19 @@ describe("formação, experiência e registro no 'Sobre'", () => {
     expect(about).not.toContain("Registro profissional");
     expect(footer).not.toContain("CRMV-XX 0000");
     expect(footer).not.toContain("Registro profissional");
+  });
+
+  it("CRMV em análise: marcador só na prévia, nada na produção", async () => {
+    const professional: Professional = { ...emptyPro, showRegistry: false };
+    const label = "CRMV: exibição em análise (Manual de Publicidade)";
+    const aboutPreview = await render("details", { markers: true, professional, registryPending: true });
+    const footerPreview = await render("footer", { markers: true, professional, registryPending: true });
+    expect(aboutPreview).toContain(label);
+    expect(footerPreview).toContain(label);
+    const aboutProd = await render("details", { markers: false, professional, registryPending: true });
+    const footerProd = await render("footer", { markers: false, professional, registryPending: true });
+    expect(aboutProd).not.toContain(label);
+    expect(footerProd).not.toContain(label);
   });
 
   it("não mostra formação nem experiência desativadas, mesmo preenchidas e na prévia", async () => {

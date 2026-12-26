@@ -23,6 +23,10 @@ export function ProfessionalDetails() {
     ...(professional.showRegistry
       ? [{ label: ui.about.registryLabel, values: professional.crmv ? [professional.crmv] : [] }]
       : []),
+    // Exibição do CRMV em análise: na prévia aparece como marcador, na produção some
+    ...(!professional.showRegistry && site.review.registryPending
+      ? [{ label: ui.about.registryLabel, values: [] as string[], marker: site.review.registryPendingLabel }]
+      : []),
   ].filter((item) => item.values.length > 0 || showReviewMarkers);
 
   if (items.length === 0) return null;
@@ -40,7 +44,7 @@ export function ProfessionalDetails() {
             ))
           ) : (
             <dd className="mt-1">
-              <ReviewMarker label={item.label} />
+              <ReviewMarker label={"marker" in item && item.marker ? item.marker : item.label} />
             </dd>
           )}
         </div>
