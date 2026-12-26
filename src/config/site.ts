@@ -134,7 +134,7 @@ export const PROVISIONAL_URL = "https://julialopes-petsitter.vercel.app";
 /**
  * SERVIÇO PRINCIPAL: CONSULTA DOMICILIAR (26/12/2026)
  * O foco do site passou a ser a consulta veterinária em casa; o pet sitter é secundário.
- * Itens confirmados pelo responsável do projeto em 26/12/2026. PENDENTE: aprovação dos textos pela Dra. Julia.
+ * Itens confirmados pelo responsável do projeto em 26/12/2026 ("Exames de imagem" incluído no mesmo dia). PENDENTE: aprovação dos textos pela Dra. Julia.
  */
 const consultation = {
   id: "consulta" as ServiceId,
@@ -145,6 +145,7 @@ const consultation = {
     "Consulta clínica e exame físico",
     "Vacinação",
     "Coleta de exames para laboratório",
+    "Exames de imagem",
     "Aplicação de medicação e curativos",
   ],
 } as const;

@@ -116,6 +116,7 @@ describe("novo foco: consulta domiciliar (26/12/2026)", () => {
       "Consulta clínica e exame físico",
       "Vacinação",
       "Coleta de exames para laboratório",
+      "Exames de imagem",
       "Aplicação de medicação e curativos",
     ]);
   });
