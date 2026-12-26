@@ -1,14 +1,15 @@
 import { Leaf } from "lucide-react";
-import { site, whatsappLink } from "@/config/site";
+import { allServices, nameVars, site, whatsappLink } from "@/config/site";
+import { fill } from "@/lib/text";
 import { ButtonLink } from "@/components/ui/Button";
 import { OrganicImage } from "@/components/ui/OrganicImage";
 import { Icon, WhatsAppIcon } from "@/components/ui/icons";
 
-/** Cores dos ícones no cartão de serviços, na ordem dos serviços */
-const chipTones = ["bg-sage text-olive-deep", "bg-coral/35 text-coral-deep"];
+/** Cores dos ícones no cartão de serviços: a consulta em destaque, depois o pet sitter */
+const chipTones = ["bg-olive-deep text-cream", "bg-sage text-olive-deep", "bg-coral/35 text-coral-deep"];
 
 export function Hero() {
-  const { hero, ui, services } = site;
+  const { hero, ui } = site;
   return (
     <section
       id="inicio"
@@ -25,9 +26,9 @@ export function Hero() {
           </p>
 
           <div className="animate-rise mt-8 flex flex-col items-stretch gap-2 [animation-delay:220ms] sm:mt-10 sm:flex-row sm:items-center sm:gap-3">
-            <ButtonLink href={whatsappLink()} external variant="primary">
+            <ButtonLink href={whatsappLink(fill(ui.consultation.whatsappMessage, nameVars))} external variant="primary">
               <WhatsAppIcon size={20} />
-              {ui.cta.whatsapp}
+              {ui.consultation.cta}
             </ButtonLink>
             {/* No celular vira link discreto: a barra fixa já oferece os dois caminhos */}
             <a
@@ -68,7 +69,7 @@ export function Hero() {
             aria-label={ui.hero.servicesLabel}
             className="animate-rise bg-cream absolute -bottom-5 -left-[8%] flex flex-col gap-1.5 rounded-3xl p-3.5 shadow-[0_20px_50px_-24px_rgba(52,59,50,0.45)] [animation-delay:500ms] sm:-bottom-6 sm:p-5"
           >
-            {services.items.map((service, i) => (
+            {allServices.map((service, i) => (
               <li key={service.id} className="flex items-center gap-3 text-[0.95rem] font-medium">
                 <span className={`${chipTones[i % chipTones.length]} grid size-9 place-items-center rounded-full`}>
                   <Icon name={service.icon} size={18} />

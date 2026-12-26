@@ -5,19 +5,19 @@ import { ButtonLink } from "@/components/ui/Button";
 import { OrganicImage } from "@/components/ui/OrganicImage";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Icon, WhatsAppIcon } from "@/components/ui/icons";
-import { ServiceInfoBand } from "./ServiceInfoBand";
 
 const tones = [
   { panel: "bg-sage", chip: "bg-olive-deep text-cream", check: "text-olive-deep" },
   { panel: "bg-[#F8DCCB]", chip: "bg-coral-deep text-cream", check: "text-coral-deep" },
 ];
 
+/** Pet sitter: serviço secundário desde 26/12/2026, abaixo do "Sobre" */
 export function Services() {
   const { services, ui } = site;
   return (
-    <section id="servicos" aria-labelledby="servicos-titulo" className="section-y">
+    <section id="pet-sitter" aria-labelledby="pet-sitter-titulo" className="section-y scroll-mt-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <SectionHeading id="servicos-titulo" title={services.title} intro={services.intro} />
+        <SectionHeading id="pet-sitter-titulo" title={services.title} intro={services.intro} />
 
         <div className="mt-12 grid gap-6 sm:mt-16 lg:grid-cols-2 lg:gap-8">
           {services.items.map((service, i) => {
@@ -33,7 +33,7 @@ export function Services() {
                     image={service.image}
                     shape="soft"
                     sizes="(min-width: 1024px) 38rem, 94vw"
-                    className="aspect-[3/2] w-full"
+                    className="aspect-[2/1] w-full"
                   />
                   <span
                     className={`absolute bottom-0 left-5 inline-grid size-14 translate-y-1/2 place-items-center rounded-full ring-[6px] sm:left-7 ${tone.chip} ${
@@ -45,12 +45,12 @@ export function Services() {
                 </div>
 
                 <div className="flex flex-1 flex-col px-3 pt-12 pb-4 sm:px-5 sm:pb-6">
-                  <h3 id={`servico-${service.id}`} className="text-[clamp(1.85rem,1.5rem+1.2vw,2.6rem)] leading-[1.1]">
+                  <h3 id={`servico-${service.id}`} className="text-subtitle">
                     {service.title}
                   </h3>
-                  <p className="text-lead text-graphite/80 mt-4 max-w-md">{service.summary}</p>
+                  <p className="text-graphite/80 mt-3 max-w-md">{service.summary}</p>
 
-                  <ul className="border-graphite/10 mt-7 flex flex-col gap-3.5 border-t pt-7">
+                  <ul className="border-graphite/10 mt-6 flex flex-col gap-2.5 border-t pt-6 text-[0.95rem]">
                     {service.includes.map((item) => (
                       <li key={item} className="flex gap-3">
                         <Check size={20} aria-hidden="true" className={`mt-0.5 shrink-0 ${tone.check}`} />
@@ -59,7 +59,7 @@ export function Services() {
                     ))}
                   </ul>
 
-                  <div className="mt-auto pt-9">
+                  <div className="mt-auto pt-7">
                     <ButtonLink
                       href={whatsappLink(
                         fill(ui.services.whatsappMessage, { ...nameVars, service: service.title.toLowerCase() }),
@@ -81,7 +81,7 @@ export function Services() {
           })}
         </div>
 
-        <ServiceInfoBand />
+        <p className="border-olive text-graphite/80 mt-10 max-w-3xl border-l-2 pl-5 sm:mt-12">{services.emergency}</p>
       </div>
     </section>
   );

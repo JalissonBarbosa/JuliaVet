@@ -1,6 +1,6 @@
 # Site Pet Sitter — Dra. Julia Lopes
 
-Landing page institucional para os serviços de pet sitter da médica veterinária Dra. Julia Lopes.
+Landing page institucional da médica veterinária Dra. Julia Lopes: consulta veterinária domiciliar (serviço principal) e pet sitter (serviço secundário).
 
 ## Tecnologias
 

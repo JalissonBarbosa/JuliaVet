@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { nameVars, serviceOptions, site, whatsappLink } from "./site";
+import { allServices, nameVars, serviceOptions, site, whatsappLink } from "./site";
 import { fill } from "@/lib/text";
 
 /** Todos os textos (strings) da configuração, com o caminho de cada um */
@@ -43,19 +43,26 @@ describe("textos centralizados", () => {
       "Olá, Dra. Julia! Vim pelo site e gostaria de saber mais sobre passeios.",
     );
     expect(decodeURIComponent(whatsappLink().split("text=")[1])).toBe(
-      "Olá, Dra. Julia! Vim pelo site e gostaria de saber mais sobre o pet sitter.",
+      "Olá, Dra. Julia! Vim pelo site e gostaria de saber mais sobre os atendimentos.",
+    );
+    expect(fill(site.ui.consultation.whatsappMessage, nameVars)).toBe(
+      "Olá, Dra. Julia! Vim pelo site e gostaria de agendar uma consulta domiciliar.",
     );
   });
 });
 
 describe("serviços como fonte única", () => {
-  it("o formulário oferece exatamente os serviços cadastrados, mais a opção de indecisão", () => {
-    expect(serviceOptions).toEqual([...site.services.items.map((s) => s.title), site.form.serviceUndecided]);
+  it("o formulário oferece a consulta primeiro, depois o pet sitter, mais a opção de indecisão", () => {
+    expect(serviceOptions).toEqual([
+      "Consulta domiciliar",
+      ...site.services.items.map((s) => s.title),
+      site.form.serviceUndecided,
+    ]);
   });
 
   it("não há serviços com o mesmo id ou título", () => {
-    const ids = site.services.items.map((s) => s.id);
-    const titles = site.services.items.map((s) => s.title);
+    const ids = allServices.map((s) => s.id);
+    const titles = allServices.map((s) => s.title);
     expect(new Set(ids).size).toBe(ids.length);
     expect(new Set(titles).size).toBe(titles.length);
   });

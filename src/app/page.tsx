@@ -3,7 +3,7 @@ import { Footer } from "@/components/layout/Footer";
 import { MobileCtaBar } from "@/components/layout/MobileCtaBar";
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
-import { VetEye } from "@/components/sections/VetEye";
+import { Consultation } from "@/components/sections/Consultation";
 import { Services } from "@/components/sections/Services";
 import { WhyChoose } from "@/components/sections/WhyChoose";
 import { Gallery } from "@/components/sections/Gallery";
@@ -15,8 +15,8 @@ export default function Home() {
       <Header />
       <main id="conteudo">
         <Hero />
+        <Consultation />
         <About />
-        <VetEye />
         <Services />
         <WhyChoose />
         <Gallery />

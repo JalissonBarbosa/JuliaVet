@@ -35,7 +35,7 @@ export function reviewMarkersEnabled(mode: SiteMode, env: Env = process.env): bo
 const confirmationLabels: Record<keyof Confirmations, string> = {
   textoSobre: 'Texto da seção "Sobre" ainda não aprovado pela Dra. Julia',
   itensDosServicos: "Itens incluídos em cada serviço ainda não aprovados",
-  escopoVeterinario: "Escopo do olhar veterinário ainda não aprovado",
+  escopoVeterinario: "Textos da consulta domiciliar ainda não aprovados",
   informacoesComerciais: "Formação, experiência, CRMV, área, horários e preços ainda não revisados",
   contatos: "WhatsApp e Instagram ainda não confirmados pela Dra. Julia",
   autorizacaoDasFotos: "Autorização de uso das fotos ainda não registrada",

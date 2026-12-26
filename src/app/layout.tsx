@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { site } from "@/config/site";
+import { allServices, site } from "@/config/site";
 import { assertPublishable, siteMode } from "@/config/publication";
 
 // Trava de publicação: interrompe o build de produção enquanto houver pendências.
@@ -47,7 +47,7 @@ const jsonLd = {
   },
   ...(site.services.info.area.summary ? { areaServed: site.services.info.area.summary } : {}),
   ...(site.professional.showRegistry && site.professional.crmv ? { identifier: site.professional.crmv } : {}),
-  makesOffer: site.services.items.map((s) => ({
+  makesOffer: allServices.map((s) => ({
     "@type": "Offer",
     itemOffered: { "@type": "Service", name: s.title, description: s.summary },
   })),

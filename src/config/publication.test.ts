@@ -82,7 +82,7 @@ describe("informações comerciais (decisões de 21/12 e 26/12/2026)", () => {
 
 describe("conteúdo aprovado pelo gerente em 21/12/2026", () => {
   it("área e valores conforme o questionário", () => {
-    expect(site.services.info.area.summary).toBe("Goiânia");
+    expect(site.services.info.area.summary).toBe("Goiânia e região");
     expect(site.services.info.pricing.summary).toBe("Valores sob consulta pelo WhatsApp");
     expect(site.services.info.pricing.details).toEqual(["Pagamento por Pix, dinheiro ou cartão de crédito parcelado"]);
   });
@@ -99,8 +99,29 @@ describe("conteúdo aprovado pelo gerente em 21/12/2026", () => {
     expect(JSON.stringify(site)).not.toContain("medvet");
   });
 
-  it("retira do olhar veterinário a orientação para procurar atendimento", () => {
-    expect(site.vetEye.scope.includes.join(" ")).not.toContain("Orientação para procurar");
+  it("não volta a orientação para procurar atendimento, retirada pela Dra. Julia", () => {
+    expect(JSON.stringify(site)).not.toContain("Orientação para procurar");
+  });
+});
+
+describe("novo foco: consulta domiciliar (26/12/2026)", () => {
+  it("a consulta domiciliar é o serviço principal, antes do pet sitter", () => {
+    expect(site.consultation.title).toBe("Consulta domiciliar");
+    expect(site.nav[0].href).toBe("#consulta");
+    expect(site.seo.title).toContain("veterinária a domicílio");
+  });
+
+  it("a consulta inclui só os itens confirmados", () => {
+    expect(site.consultation.includes).toEqual([
+      "Consulta clínica e exame físico",
+      "Vacinação",
+      "Coleta de exames para laboratório",
+      "Aplicação de medicação e curativos",
+    ]);
+  });
+
+  it("não anuncia preços de procedimentos", () => {
+    expect(JSON.stringify(site)).not.toMatch(/R\$\s?\d/);
   });
 });
 
@@ -112,10 +133,9 @@ describe("respostas complementares da Dra. Julia (26/12/2026)", () => {
     expect(JSON.stringify(site)).not.toContain("Júlia");
   });
 
-  it("mostra o texto de emergências aprovado, mantendo consultas fora do pet sitter", () => {
-    expect(site.vetEye.scope.emergency).toContain("aviso o tutor na hora");
-    expect(site.vetEye.scope.emergency).toContain("combinado à parte");
-    expect(site.vetEye.scope.excludes).toContain("Consultas");
+  it("mostra no pet sitter o texto de emergências aprovado", () => {
+    expect(site.services.emergency).toContain("aviso o tutor na hora");
+    expect(site.services.emergency).toContain("combinado à parte");
   });
 
   it("mantém o domínio provisório até o registro pela Dra. Julia", () => {

@@ -53,7 +53,7 @@ afterEach(() => {
   vi.doUnmock("@/config/publication");
 });
 
-describe("faixa 'Como funciona o atendimento'", () => {
+describe("área, horários e valores no bloco 'Como agendar' da consulta", () => {
   it("some por completo na produção quando tudo está vazio", async () => {
     expect(await render("band", { markers: false })).toBe("");
   });
@@ -86,14 +86,15 @@ describe("faixa 'Como funciona o atendimento'", () => {
     expect(html).toContain("Sob consulta");
   });
 
-  it("usa duas colunas quando só dois blocos aparecem", async () => {
+  it("mostra área antes de valores, sem o bloco oculto entre eles", async () => {
     const info: ServiceInfo = {
-      area: { summary: "A", details: [] },
-      hours: { summary: null, details: [], hidden: true },
-      pricing: { summary: "B", details: [] },
+      area: { summary: "Área X", details: [] },
+      hours: { summary: "Horário Y", details: [], hidden: true },
+      pricing: { summary: "Valor Z", details: [] },
     };
     const html = await render("band", { markers: false, info });
-    expect(html).not.toContain("lg:grid-cols-3");
+    expect(html.indexOf("Área X")).toBeLessThan(html.indexOf("Valor Z"));
+    expect(html).not.toContain("Horário Y");
   });
 });
 

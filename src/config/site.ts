@@ -18,7 +18,7 @@ import { images } from "./images";
 
 export type { ImageAsset } from "./images";
 
-export type ServiceId = "visitas" | "passeios";
+export type ServiceId = "consulta" | "visitas" | "passeios";
 
 /* ---------------------------------------------------------------
  * INFORMAÇÕES COMERCIAIS (Fase 04)
@@ -85,8 +85,8 @@ const professional: Professional = {
 
 /** Respostas do questionário da Dra. Julia (seções 6 a 8), aprovadas pelo gerente em 21/12/2026. */
 const serviceInfo: ServiceInfo = {
-  // 6.1 e 6.4. Região metropolitana (só consultas) fica fora desta versão, por decisão do gerente.
-  area: { summary: "Goiânia", details: [] },
+  // 6.1 e 6.4. "Goiânia e região" a partir de 26/12/2026, com o novo foco em consulta domiciliar.
+  area: { summary: "Goiânia e região", details: [] },
   // 7.6: a Dra. Julia pediu para não mostrar horários.
   hours: { summary: null, details: [], hidden: true },
   // 8.1, 8.4 e 8.6
@@ -106,7 +106,7 @@ export type Confirmations = {
   textoSobre: boolean;
   /** Itens incluídos em cada serviço aprovados */
   itensDosServicos: boolean;
-  /** Textos do escopo do olhar veterinário aprovados */
+  /** Textos da consulta domiciliar aprovados (antes: escopo do olhar veterinário) */
   escopoVeterinario: boolean;
   /** Formação, experiência, CRMV, área, horários e preços revisados (vazios só por decisão dela) */
   informacoesComerciais: boolean;
@@ -131,11 +131,30 @@ const confirmations: Confirmations = {
 /** Domínio provisório: a trava impede publicar em produção com ele */
 export const PROVISIONAL_URL = "https://julialopes-petsitter.vercel.app";
 
+/**
+ * SERVIÇO PRINCIPAL: CONSULTA DOMICILIAR (26/12/2026)
+ * O foco do site passou a ser a consulta veterinária em casa; o pet sitter é secundário.
+ * Itens confirmados pelo responsável do projeto em 26/12/2026. PENDENTE: aprovação dos textos pela Dra. Julia.
+ */
+const consultation = {
+  id: "consulta" as ServiceId,
+  icon: "stethoscope",
+  title: "Consulta domiciliar",
+  summary: "Atendimento veterinário na sua casa, para o seu pet ser examinado no ambiente que ele conhece.",
+  includes: [
+    "Consulta clínica e exame físico",
+    "Vacinação",
+    "Coleta de exames para laboratório",
+    "Aplicação de medicação e curativos",
+  ],
+} as const;
+
 const services = [
   {
     id: "visitas" as ServiceId,
     icon: "house",
-    title: "Visitas domiciliares",
+    /** Antes "Visitas domiciliares"; renomeado para não confundir com a consulta domiciliar (26/12/2026). */
+    title: "Visitas de pet sitter",
     summary: "Para quando você precisa se ausentar e quer que seu pet continue em casa, no ambiente dele.",
     /** Aprovados pela Dra. Julia (questionário, seção 4). Animais silvestres: ela confirmou que não atende (26/12/2026). */
     includes: [
@@ -178,21 +197,21 @@ export const site = {
   /** Como o nome aparece nas mensagens ("Olá, Dra. Julia!") */
   firstName: "Dra. Julia",
   profession: "Médica veterinária",
-  role: "Médica veterinária e pet sitter",
+  role: "Médica veterinária a domicílio",
   locale: "pt_BR",
 
   seo: {
-    title: "Dra. Julia Lopes | Pet sitter e médica veterinária",
+    title: "Dra. Julia Lopes | Médica veterinária a domicílio em Goiânia",
     /** Nome usado nos dados estruturados do Google */
-    businessName: "Dra. Julia Lopes | Pet sitter",
+    businessName: "Dra. Julia Lopes | Veterinária a domicílio",
     description:
-      "Visitas domiciliares e passeios para cães e gatos com o olhar atento de uma médica veterinária. Cuidado individualizado, respeito à rotina e carinho.",
+      "Consulta veterinária em casa em Goiânia e região: consulta clínica, vacinação, coleta de exames e medicação com a Dra. Julia Lopes. Também faz pet sitter, com visitas e passeios.",
     keywords: [
+      "veterinária a domicílio",
+      "consulta veterinária em casa",
+      "veterinário domiciliar Goiânia",
+      "vacinação em casa",
       "pet sitter",
-      "médica veterinária",
-      "visitas domiciliares para pets",
-      "passeio com cães",
-      "cuidado de gatos em casa",
     ],
   },
 
@@ -200,36 +219,38 @@ export const site = {
     /** Apenas dígitos, com código do país (55) e DDD */
     whatsappNumber: "5562983462008",
     whatsappDisplay: "(62) 98346-2008",
-    whatsappGreeting: "Olá, {firstName}! Vim pelo site e gostaria de saber mais sobre o pet sitter.",
+    whatsappGreeting: "Olá, {firstName}! Vim pelo site e gostaria de saber mais sobre os atendimentos.",
     /** @vet.julialopes: perfil informado pela Dra. Julia no questionário (9.2), adotado pelo gerente em 21/12/2026 */
     instagramHandle: "vet.julialopes",
     instagramUrl: "https://www.instagram.com/vet.julialopes/",
   },
 
   nav: [
+    { label: "Consulta", href: "#consulta" },
     { label: "Sobre", href: "#sobre" },
-    { label: "Serviços", href: "#servicos" },
+    { label: "Pet sitter", href: "#pet-sitter" },
     { label: "Galeria", href: "#galeria" },
     { label: "Contato", href: "#contato" },
   ],
 
   hero: {
-    title: "Seu pet merece cuidado de quem entende de amor e saúde.",
+    title: "Consulta veterinária no conforto da sua casa.",
     description:
-      "Visitas domiciliares e passeios feitos por uma médica veterinária. Seu animal fica no ambiente que conhece, com a rotina respeitada e alguém atento ao bem-estar dele enquanto você está fora.",
+      "Sou médica veterinária e atendo seu pet onde ele se sente seguro: consulta clínica, vacinação, coleta de exames e medicação, em Goiânia e região. Quando você precisa viajar, também cuido dele como pet sitter.",
     /** Destaques curtos exibidos abaixo dos botões (fatos do posicionamento, sem promessas) */
-    highlights: ["Médica veterinária", "Cuidado no ambiente do seu pet", "Atendimento individualizado"],
+    highlights: ["Médica veterinária", "Atendimento em casa", "Goiânia e região"],
     image: images.hero,
   },
 
   about: {
     title: "Prazer, eu sou a Dra. Julia.",
     /**
-     * Texto aprovado pela Dra. Julia no questionário (seção 2), com o tempo de experiência confirmado
-     * em 26/12/2026 ("há 3 anos"). Atualizar o número de anos quando mudar.
+     * Base: texto aprovado pela Dra. Julia (questionário, seção 2, e "há 3 anos" em 26/12/2026).
+     * Segunda frase ajustada ao novo foco em consulta domiciliar. PENDENTE: aprovação dela.
+     * Atualizar o número de anos quando mudar.
      */
     paragraphs: [
-      "Sou médica veterinária há 3 anos, com experiência em atendimento e cuidados emergenciais. Como pet sitter, levo para dentro da sua casa o mesmo cuidado e a mesma atenção que aprendi na formação.",
+      "Sou médica veterinária há 3 anos, com experiência em atendimento e cuidados emergenciais. Levo para dentro da sua casa a consulta veterinária e, quando você precisa se ausentar, o cuidado de pet sitter, sempre com a atenção que aprendi na formação.",
       "Cada animal tem seu jeito, seus horários e suas manias. Antes do primeiro atendimento, conversamos sobre a rotina do seu pet para que a sua ausência mude o mínimo possível o dia dele.",
     ],
     image: images.about,
@@ -238,58 +259,54 @@ export const site = {
   /** Formação, experiência e registro profissional (exibidos no "Sobre" e no rodapé) */
   professional,
 
-  vetEye: {
-    title: "O olhar veterinário faz diferença no dia a dia.",
+  /** Seção principal: consulta domiciliar (substitui a antiga seção "O olhar veterinário") */
+  consultation: {
+    ...consultation,
+    sectionTitle: "O consultório vai até o seu pet.",
     intro:
-      "A formação em Medicina Veterinária ajuda a perceber detalhes que passam despercebidos: mudanças sutis de comportamento, apetite ou disposição.",
+      "Na consulta domiciliar, o exame acontece no ambiente que o animal conhece. Sem caixa de transporte, trânsito ou sala de espera, a avaliação fica mais tranquila para ele e para você.",
     points: [
       {
-        icon: "eye",
-        title: "Atenção aos sinais",
-        text: "Apetite, hidratação, disposição e comportamento observados a cada visita.",
+        icon: "house",
+        title: "Menos estresse",
+        text: "Seu pet é atendido em casa, sem o desgaste do transporte e do ambiente desconhecido.",
       },
       {
-        icon: "hand-heart",
-        title: "Manejo com calma",
-        text: "Aproximação respeitosa, que considera o temperamento e o nível de estresse de cada animal.",
+        icon: "eye",
+        title: "Atenção ao contexto",
+        text: "Ver a rotina e o espaço do animal ajuda a entender hábitos, alimentação e comportamento.",
       },
       {
         icon: "message-circle",
-        title: "Comunicação clara",
-        text: "Se algo parecer diferente do normal, você é avisado na hora, com informações objetivas.",
+        title: "Tempo para conversar",
+        text: "Atendimento individual, com espaço para tirar dúvidas e combinar os próximos cuidados.",
       },
     ],
-    /**
-     * Aprovado pela Dra. Julia (seção 5), sem o item de orientação para procurar atendimento.
-     * Texto sobre emergências aprovado por ela em 26/12/2026.
-     */
-    scope: {
-      includesTitle: "O que o olhar veterinário acrescenta",
-      includes: [
-        "Observação atenta do bem-estar a cada visita ou passeio",
-        "Aviso imediato ao tutor se algo parecer fora do normal",
-      ],
-      /** Conduta em caso de mal-estar durante o atendimento, exibida abaixo da lista */
-      emergency:
-        "Se o animal passar mal durante a visita ou o passeio, aviso o tutor na hora. Se for preciso, faço o atendimento veterinário, combinado à parte, ou levo o animal a uma clínica parceira ou à escolhida pelo tutor.",
-      excludesTitle: "O que não faz parte do pet sitter",
-      excludes: ["Consultas", "Diagnósticos", "Procedimentos clínicos"],
-    },
+    includesTitle: "O que a consulta domiciliar inclui",
+    infoTitle: "Como agendar",
   },
 
   services: {
-    title: "Dois serviços, um mesmo cuidado.",
+    title: "Também sou pet sitter.",
     intro:
-      "Escolha o que faz sentido para a rotina do seu pet. Os detalhes de cada atendimento são combinados com você.",
-    /** Fonte única: o hero, o formulário e as mensagens do WhatsApp leem esta lista. */
+      "Quando você precisa se ausentar, cuido do seu pet em casa ou levo para passear, com o olhar de quem é médica veterinária. Os detalhes são combinados com você.",
+    /** Serviços de pet sitter. O hero, o formulário e o WhatsApp leem a consulta + esta lista (allServices). */
     items: services,
-    /** Faixa "Como funciona o atendimento", abaixo dos cartões de serviço */
+    /** Conduta em caso de mal-estar durante o pet sitter. Aprovado pela Dra. Julia em 26/12/2026. */
+    emergency:
+      "Se o animal passar mal durante a visita ou o passeio, aviso o tutor na hora. Se for preciso, faço o atendimento veterinário, combinado à parte, ou levo o animal a uma clínica parceira ou à escolhida pelo tutor.",
+    /** Área, horários e valores: exibidos no bloco "Como agendar" da consulta e valem para todos os serviços */
     info: serviceInfo,
   },
 
   why: {
-    title: "Por que escolher este atendimento?",
+    title: "Por que escolher a Dra. Julia?",
     items: [
+      {
+        icon: "stethoscope",
+        title: "Médica veterinária",
+        text: "Consulta, vacinação e cuidados feitos por quem tem formação em Medicina Veterinária.",
+      },
       {
         icon: "paw-print",
         title: "Atendimento individualizado",
@@ -304,11 +321,6 @@ export const site = {
         icon: "heart",
         title: "Carinho de verdade",
         text: "Paciência e afeto para que ele se sinta seguro mesmo sem você por perto.",
-      },
-      {
-        icon: "stethoscope",
-        title: "Conhecimento veterinário",
-        text: "Formação que ajuda a cuidar do bem-estar com mais segurança e atenção.",
       },
     ],
   },
@@ -366,10 +378,15 @@ export const site = {
       registryLabel: "Registro profissional",
     },
     serviceInfo: {
-      title: "Como funciona o atendimento",
+      title: "Como agendar",
       areaLabel: "Área de atendimento",
       hoursLabel: "Horários",
       pricingLabel: "Valores e condições",
+    },
+    consultation: {
+      cta: "Agendar consulta pelo WhatsApp",
+      ctaShort: "Agendar consulta",
+      whatsappMessage: "Olá, {firstName}! Vim pelo site e gostaria de agendar uma consulta domiciliar.",
     },
     services: {
       askShort: "Perguntar pelo WhatsApp",
@@ -439,11 +456,11 @@ export const site = {
 /** Variáveis disponíveis em todos os modelos de texto */
 export const nameVars = { name: site.name, firstName: site.firstName } as const;
 
-/** Opções do campo "Serviço desejado": os serviços cadastrados + "Ainda não sei" */
-export const serviceOptions: readonly string[] = [
-  ...site.services.items.map((s) => s.title),
-  site.form.serviceUndecided,
-];
+/** Todos os serviços, na ordem de destaque: a consulta domiciliar primeiro, depois o pet sitter */
+export const allServices = [site.consultation, ...site.services.items] as const;
+
+/** Opções do campo "Serviço desejado": todos os serviços + "Ainda não sei" */
+export const serviceOptions: readonly string[] = [...allServices.map((s) => s.title), site.form.serviceUndecided];
 
 export const whatsappLink = (text?: string) =>
   `https://wa.me/${site.contact.whatsappNumber}?text=${encodeURIComponent(

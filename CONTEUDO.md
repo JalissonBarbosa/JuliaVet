@@ -16,15 +16,15 @@ no site publicado, ele simplesmente não aparece.
 | Nome, cargo e primeiro nome | `name`, `personName`, `honorific`, `role`, `profession`, `firstName` | Cabeçalho, rodapé, mensagens, dados para o Google | "Dra. Julia Lopes", sem acento (confirmado em 26/12/2026) |
 | Domínio do site | `url` | SEO, sitemap | Provisório. Ela escolheu drajulialopes.vet.br; trocar só depois do registro em nome dela e da configuração na Vercel |
 | WhatsApp e Instagram | `contact` | Botões, contato, rodapé | WhatsApp confirmado; Instagram @vet.julialopes (questionário, 9.2) |
-| Apresentação profissional | `about.title`, `about.paragraphs` | Seção "Sobre" | Versão aprovada por ela, com "há 3 anos" (atualizar o número de anos quando mudar) |
+| Apresentação profissional | `about.title`, `about.paragraphs` | Seção "Sobre" | Base aprovada por ela, com "há 3 anos"; segunda frase ajustada ao foco em consulta, aguardando aprovação dela (atualizar o número de anos quando mudar) |
 | Formação | `professional.education`, `professional.showEducation` | "Sobre", abaixo do texto | Fora do site, a pedido dela (`showEducation: false`) |
 | Experiência | `professional.experience`, `professional.showExperience` | "Sobre", abaixo do texto | Citada no texto do "Sobre"; item separado oculto (`showExperience: false`) |
 | Registro (CRMV) | `professional.crmv`, `professional.showRegistry` | "Sobre" e rodapé | Não exibido, a pedido dela (`showRegistry: false`); não gravar o número |
-| Serviços | `services.items` | Cartões, hero, formulário, WhatsApp | Aprovados; ela não atende animais silvestres |
-| Área de atendimento | `services.info.area` | Faixa "Como funciona o atendimento" | "Goiânia" |
-| Horários | `services.info.hours` | Faixa "Como funciona o atendimento" | Oculto por decisão dela (`hidden: true`) |
-| Preços e condições | `services.info.pricing` | Faixa "Como funciona o atendimento" | Sob consulta pelo WhatsApp; Pix, dinheiro ou cartão parcelado |
-| Diferencial veterinário | `vetEye` | Seção escura "O olhar veterinário" | Aprovado, com o texto de emergências (`scope.emergency`) aprovado em 26/12/2026 |
+| Consulta domiciliar (serviço principal) | `consultation` | Hero, seção escura "Consulta domiciliar", formulário, WhatsApp | Itens confirmados pelo responsável do projeto em 26/12/2026; textos aguardando aprovação dela |
+| Pet sitter (serviço secundário) | `services.items`, `services.emergency` | Seção "Também sou pet sitter", hero, formulário, WhatsApp | Itens aprovados por ela; "Visitas domiciliares" renomeado para "Visitas de pet sitter"; ela não atende animais silvestres |
+| Área de atendimento | `services.info.area` | Bloco "Como agendar" da consulta | "Goiânia e região" (26/12/2026) |
+| Horários | `services.info.hours` | Bloco "Como agendar" da consulta | Oculto por decisão dela (`hidden: true`) |
+| Preços e condições | `services.info.pricing` | Bloco "Como agendar" da consulta | Sob consulta pelo WhatsApp; Pix, dinheiro ou cartão parcelado |
 | Textos de botões, formulário, avisos | `ui` | Todo o site | Definidos pela equipe |
 
 ### Exemplos de preenchimento
@@ -48,7 +48,7 @@ services.info.pricing = { summary: "Ex.: valores informados pelo WhatsApp", deta
 - `hidden: true` marca um bloco oculto **por decisão da cliente**: ele não aparece nem como marcador na prévia.
 - `showRegistry: false` impede que o CRMV apareça (rodapé, "Sobre" e dados para o Google), mesmo preenchido.
 - `showEducation: false` e `showExperience: false` fazem o mesmo com formação e experiência: não aparecem nem como marcador.
-- Se nenhum dos três estiver preenchido, a faixa "Como funciona o atendimento" inteira some.
+- Se nenhum dos três estiver preenchido, a lista do bloco "Como agendar" some.
 - Divulgação de formação e títulos deve ser exata (Resolução CFMV nº 1.649/2025).
 - Não publicar valores de procedimentos clínicos: o pet sitter não inclui atendimento clínico.
 
@@ -107,7 +107,7 @@ Para ver as pendências sem rodar o build: `npm run publicacao:verificar`.
 ## Depois de editar
 
 ```bash
-npm test                     # 65 testes, incluindo consistência do conteúdo
+npm test                     # 68 testes, incluindo consistência do conteúdo
 npm run typecheck && npm run lint
 npm run dev                  # conferir no navegador (celular e computador)
 npm run publicacao:verificar # o que ainda falta para publicar
