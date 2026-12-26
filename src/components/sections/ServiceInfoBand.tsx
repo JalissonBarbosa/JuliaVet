@@ -16,6 +16,7 @@ export function ServiceInfoBand() {
 
   const blocks: { key: string; icon: string; label: string; data: InfoBlock }[] = [
     { key: "area", icon: "map-pin", label: t.areaLabel, data: info.area },
+    { key: "species", icon: "paw-print", label: t.speciesLabel, data: info.species },
     { key: "hours", icon: "clock", label: t.hoursLabel, data: info.hours },
     { key: "pricing", icon: "wallet", label: t.pricingLabel, data: info.pricing },
   ];

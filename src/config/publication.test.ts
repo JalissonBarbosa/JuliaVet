@@ -65,9 +65,10 @@ describe("informações comerciais (decisões de 21/12 e 26/12/2026)", () => {
     expect(site.about.paragraphs[0]).toContain("médica veterinária há 3 anos");
   });
 
-  it("o CRMV não é exibido nem gravado na configuração, a pedido da Dra. Julia", () => {
-    expect(site.professional.showRegistry).toBe(false);
-    expect(site.professional.crmv).toBeNull();
+  it("exibe nome completo e CRMV, autorizados pela Dra. Julia (Manual de Publicidade)", () => {
+    expect(site.professional.showRegistry).toBe(true);
+    expect(site.professional.crmv).toBe("CRMV-GO nº 12103");
+    expect(site.fullName).toBe("Anna Julia de Lima Lopes");
   });
 
   it("horários ficam ocultos por decisão da cliente", () => {
@@ -82,7 +83,9 @@ describe("informações comerciais (decisões de 21/12 e 26/12/2026)", () => {
 
 describe("conteúdo aprovado pelo gerente em 21/12/2026", () => {
   it("área e valores conforme o questionário", () => {
-    expect(site.services.info.area.summary).toBe("Goiânia e região");
+    expect(site.services.info.area.summary).toBe("Consulta: Goiânia e região");
+    expect(site.services.info.area.details).toEqual(["Pet sitter: somente em Goiânia"]);
+    expect(site.services.info.species.summary).toBe("Cães e gatos");
     expect(site.services.info.pricing.summary).toBe("Valores sob consulta pelo WhatsApp");
     expect(site.services.info.pricing.details).toEqual(["Pagamento por Pix, dinheiro ou cartão de crédito parcelado"]);
   });
@@ -116,7 +119,7 @@ describe("novo foco: consulta domiciliar (26/12/2026)", () => {
       "Consulta clínica e exame físico",
       "Vacinação",
       "Coleta de exames para laboratório",
-      "Exames de imagem",
+      "Exames de imagem: ultrassom e raio X",
       "Aplicação de medicação e curativos",
     ]);
   });
@@ -127,14 +130,14 @@ describe("novo foco: consulta domiciliar (26/12/2026)", () => {
 });
 
 describe("revisão do gerente (26/12/2026)", () => {
-  it("todos os textos novos estão marcados como aguardando a Dra. Julia na prévia", () => {
-    const areas = ["hero", "consultation", "includes", "area", "about", "petSitter", "emergency", "why"] as const;
-    for (const a of areas) expect(site.review.pendingApproval[a]).toBeTruthy();
+  it("só a área segue marcada na prévia; os textos aprovados não têm mais aviso", () => {
+    const approved = ["hero", "consultation", "includes", "about", "petSitter", "emergency", "why"] as const;
+    for (const a of approved) expect(site.review.pendingApproval[a]).toBeNull();
+    expect(site.review.pendingApproval.area).toBeTruthy();
   });
 
-  it("a decisão de ocultar o CRMV segue em análise, sem número gravado", () => {
-    expect(site.review.registryPending).toBe(true);
-    expect(site.professional.crmv).toBeNull();
+  it("o CRMV saiu de análise depois da autorização dela", () => {
+    expect(site.review.registryPending).toBe(false);
   });
 
   it("não anuncia desconto, gratuidade ou promoção", () => {

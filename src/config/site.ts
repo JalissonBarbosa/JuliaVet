@@ -69,6 +69,8 @@ export type PendingArea = "hero" | "consultation" | "includes" | "area" | "about
 export type ServiceInfo = {
   /** Área de atendimento (bairros, cidades, deslocamento) */
   area: InfoBlock;
+  /** Animais atendidos na consulta domiciliar */
+  species: InfoBlock;
   /** Dias, horários, antecedência para agendar */
   hours: InfoBlock;
   /** Política de preços e condições (pagamento, cancelamento) */
@@ -79,11 +81,12 @@ export type ServiceInfo = {
  * Respostas complementares da Dra. Julia (26/12/2026):
  * - Formação: ela pediu para não colocar no site. Manter vazio e oculto.
  * - Experiência: confirmada como "há 3 anos" e citada no texto do "Sobre"; o item separado fica oculto.
- * - CRMV: ela pediu para não exibir o número (questionário, item 3.6). Não gravar o número aqui.
+ * - CRMV: exibição autorizada no questionário complementar (1.2 e 1.3, 26/12/2026), atendendo ao
+ *   Manual de Publicidade do CFMV (nome completo e CRMV em local de destaque). Atua como autônoma (1.5).
  */
 const professional: Professional = {
-  crmv: null,
-  showRegistry: false,
+  crmv: "CRMV-GO nº 12103",
+  showRegistry: true,
   education: [],
   showEducation: false,
   experience: null,
@@ -93,7 +96,10 @@ const professional: Professional = {
 /** Respostas do questionário da Dra. Julia (seções 6 a 8), aprovadas pelo gerente em 21/12/2026. */
 const serviceInfo: ServiceInfo = {
   // 6.1 e 6.4. "Goiânia e região" a partir de 26/12/2026, com o novo foco em consulta domiciliar.
-  area: { summary: "Goiânia e região", details: [] },
+  // Questionário complementar 4.2: pet sitter só em Goiânia. PENDENTE: lista de municípios da consulta (4.1).
+  area: { summary: "Consulta: Goiânia e região", details: ["Pet sitter: somente em Goiânia"] },
+  // Questionário complementar 3.6
+  species: { summary: "Cães e gatos", details: [] },
   // 7.6: a Dra. Julia pediu para não mostrar horários.
   hours: { summary: null, details: [], hidden: true },
   // 8.1, 8.4 e 8.6
@@ -126,14 +132,16 @@ export type Confirmations = {
 };
 
 const pendingApproval: Record<PendingArea, string | null> = {
-  hero: "Texto aguardando aprovação da Dra. Julia",
-  consultation: "Texto e benefícios aguardando aprovação da Dra. Julia",
-  includes: "Lista de serviços aguardando confirmação da Dra. Julia",
-  area: "Aguardando a lista de municípios e as condições de deslocamento",
-  about: "Texto aguardando aprovação da Dra. Julia",
-  petSitter: "Texto aguardando aprovação da Dra. Julia",
-  emergency: "Confirmar com a Dra. Julia no novo contexto do site",
-  why: "Texto aguardando aprovação da Dra. Julia",
+  // Aprovados no questionário complementar (26/12/2026)
+  hero: null,
+  consultation: null,
+  includes: null,
+  about: null,
+  petSitter: null,
+  emergency: null,
+  why: null,
+  // 4.1 respondida apenas com "sim": faltam os nomes dos municípios
+  area: "Aguardando a lista de municípios atendidos na consulta",
 };
 
 const confirmations: Confirmations = {
@@ -152,7 +160,8 @@ export const PROVISIONAL_URL = "https://julialopes-petsitter.vercel.app";
 /**
  * SERVIÇO PRINCIPAL: CONSULTA DOMICILIAR (26/12/2026)
  * O foco do site passou a ser a consulta veterinária em casa; o pet sitter é secundário.
- * Itens confirmados pelo responsável do projeto em 26/12/2026 ("Exames de imagem" incluído no mesmo dia). PENDENTE: aprovação dos textos pela Dra. Julia.
+ * Textos e itens aprovados pela Dra. Julia no questionário complementar (seções 2 e 3, 26/12/2026).
+ * Ultrassom e raio X são feitos em casa (3.4).
  */
 const consultation = {
   id: "consulta" as ServiceId,
@@ -163,7 +172,7 @@ const consultation = {
     "Consulta clínica e exame físico",
     "Vacinação",
     "Coleta de exames para laboratório",
-    "Exames de imagem",
+    "Exames de imagem: ultrassom e raio X",
     "Aplicação de medicação e curativos",
   ],
 } as const;
@@ -208,8 +217,10 @@ export const site = {
    * O registro é feito por ela, em nome dela; trocar este valor só depois do registro e da configuração na Vercel.
    */
   url: PROVISIONAL_URL as string,
-  /** Grafia confirmada pela Dra. Julia em 26/12/2026: sem acento, com "Dra." */
+  /** Grafia confirmada pela Dra. Julia em 26/12/2026: sem acento, com "Dra." (preferência reafirmada em 1.8) */
   name: "Dra. Julia Lopes",
+  /** Nome completo como consta no CRMV (questionário complementar 1.1): exibido junto do CRMV */
+  fullName: "Anna Julia de Lima Lopes",
   /** Nome sem o tratamento, usado nos dados para o Google */
   personName: "Julia Lopes",
   honorific: "Dra.",
@@ -362,6 +373,7 @@ export const site = {
   },
 
   form: {
+    /** "Outro" mantido para o pet sitter; a consulta atende só cães e gatos (questionário complementar 3.6) */
     species: ["Cão", "Gato", "Outro"],
     /** Opção extra exibida depois dos serviços no campo "Serviço desejado" */
     serviceUndecided: "Ainda não sei",
@@ -376,9 +388,10 @@ export const site = {
     /**
      * CRMV: a decisão de ocultar está em reavaliação (gerente, 26/12/2026). O Manual de Publicidade do CFMV,
      * divulgado pelo CRMV-GO em nov/2026, pede nome completo e número do CRMV em local de destaque do site.
-     * true = a prévia mostra um marcador no lugar do CRMV. Não gravar o número antes da confirmação.
+     * true = a prévia mostra um marcador no lugar do CRMV.
+     * false desde 26/12/2026: ela autorizou exibir nome completo e CRMV (questionário complementar 1.3).
      */
-    registryPending: true,
+    registryPending: false,
     registryPendingLabel: "CRMV: exibição em análise (Manual de Publicidade)",
   },
 
@@ -411,6 +424,7 @@ export const site = {
     serviceInfo: {
       title: "Como agendar",
       areaLabel: "Área de atendimento",
+      speciesLabel: "Animais atendidos",
       hoursLabel: "Horários",
       pricingLabel: "Valores e condições",
     },

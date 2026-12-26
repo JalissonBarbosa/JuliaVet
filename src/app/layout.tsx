@@ -41,7 +41,8 @@ const jsonLd = {
   sameAs: [site.contact.instagramUrl],
   founder: {
     "@type": "Person",
-    name: site.personName,
+    name: site.fullName,
+    alternateName: site.name,
     honorificPrefix: site.honorific,
     jobTitle: site.profession,
   },

@@ -13,16 +13,17 @@ no site publicado, ele simplesmente não aparece.
 
 | Informação | Caminho em `site.ts` | Onde aparece | Situação |
 | --- | --- | --- | --- |
-| Nome, cargo e primeiro nome | `name`, `personName`, `honorific`, `role`, `profession`, `firstName` | Cabeçalho, rodapé, mensagens, dados para o Google | "Dra. Julia Lopes", sem acento (confirmado em 26/12/2026) |
+| Nome, cargo e primeiro nome | `name`, `fullName`, `personName`, `honorific`, `role`, `profession`, `firstName` | Cabeçalho, rodapé, mensagens, dados para o Google | "Dra. Julia Lopes" no site; nome completo "Anna Julia de Lima Lopes" junto do CRMV (questionário complementar, 26/12/2026) |
 | Domínio do site | `url` | SEO, sitemap | Provisório. Ela escolheu drajulialopes.vet.br; trocar só depois do registro em nome dela e da configuração na Vercel |
 | WhatsApp e Instagram | `contact` | Botões, contato, rodapé | WhatsApp confirmado; Instagram @vet.julialopes (questionário, 9.2) |
-| Apresentação profissional | `about.title`, `about.paragraphs` | Seção "Sobre" | Base aprovada por ela, com "há 3 anos"; segunda frase ajustada ao foco em consulta, aguardando aprovação dela (atualizar o número de anos quando mudar) |
+| Apresentação profissional | `about.title`, `about.paragraphs` | Seção "Sobre" | Aprovada por ela em 26/12/2026 (atualizar o número de anos quando mudar) |
 | Formação | `professional.education`, `professional.showEducation` | "Sobre", abaixo do texto | Fora do site, a pedido dela (`showEducation: false`) |
 | Experiência | `professional.experience`, `professional.showExperience` | "Sobre", abaixo do texto | Citada no texto do "Sobre"; item separado oculto (`showExperience: false`) |
-| Registro (CRMV) | `professional.crmv`, `professional.showRegistry` | "Sobre" e rodapé | Não exibido, a pedido dela (`showRegistry: false`); não gravar o número |
-| Consulta domiciliar (serviço principal) | `consultation` | Hero, seção escura "Consulta domiciliar", formulário, WhatsApp | Itens confirmados pelo responsável do projeto em 26/12/2026; textos aguardando aprovação dela |
-| Pet sitter (serviço secundário) | `services.items`, `services.emergency` | Seção "Também sou pet sitter", hero, formulário, WhatsApp | Itens aprovados por ela; "Visitas domiciliares" renomeado para "Visitas de pet sitter"; ela não atende animais silvestres |
-| Área de atendimento | `services.info.area` | Bloco "Como agendar" da consulta | "Goiânia e região" (26/12/2026) |
+| Registro (CRMV) | `professional.crmv`, `professional.showRegistry` | "Sobre", rodapé e dados para o Google | "CRMV-GO nº 12103", exibição autorizada por ela (questionário complementar 1.3), conforme o Manual de Publicidade do CFMV |
+| Consulta domiciliar (serviço principal) | `consultation` | Hero, seção escura "Consulta domiciliar", formulário, WhatsApp | Textos e itens aprovados por ela em 26/12/2026; ultrassom e raio X feitos em casa |
+| Pet sitter (serviço secundário) | `services.items`, `services.emergency` | Seção "Também sou pet sitter", hero, formulário, WhatsApp | Aprovados por ela, incluindo o nome "Visitas de pet sitter" e o texto de emergências; não atende animais silvestres |
+| Área de atendimento | `services.info.area` | Bloco "Como agendar" da consulta | Consulta: Goiânia e região; pet sitter: só Goiânia. Pendente: lista de municípios da consulta |
+| Animais atendidos | `services.info.species` | Bloco "Como agendar" da consulta | "Cães e gatos" (questionário complementar 3.6) |
 | Horários | `services.info.hours` | Bloco "Como agendar" da consulta | Oculto por decisão dela (`hidden: true`) |
 | Preços e condições | `services.info.pricing` | Bloco "Como agendar" da consulta | Sob consulta pelo WhatsApp; Pix, dinheiro ou cartão parcelado |
 | Textos de botões, formulário, avisos | `ui` | Todo o site | Definidos pela equipe |

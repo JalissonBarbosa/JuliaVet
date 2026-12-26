@@ -11,7 +11,7 @@ import type { Professional, ServiceInfo } from "@/config/site";
  * - formação e experiência só aparecem se showEducation / showExperience forem true.
  */
 const empty = { summary: null, details: [] };
-const emptyInfo: ServiceInfo = { area: empty, hours: empty, pricing: empty };
+const emptyInfo: ServiceInfo = { area: empty, species: empty, hours: empty, pricing: empty };
 const emptyPro: Professional = {
   crmv: null,
   showRegistry: true,
@@ -54,14 +54,15 @@ afterEach(() => {
   vi.doUnmock("@/config/publication");
 });
 
-describe("área, horários e valores no bloco 'Como agendar' da consulta", () => {
+describe("área, animais, horários e valores no bloco 'Como agendar' da consulta", () => {
   it("some por completo na produção quando tudo está vazio", async () => {
     expect(await render("band", { markers: false })).toBe("");
   });
 
-  it("mostra os três marcadores na prévia quando tudo está vazio", async () => {
+  it("mostra os quatro marcadores na prévia quando tudo está vazio", async () => {
     const html = await render("band", { markers: true });
     expect(html).toContain("[Área de atendimento]");
+    expect(html).toContain("[Animais atendidos]");
     expect(html).toContain("[Horários]");
     expect(html).toContain("[Valores e condições]");
   });
@@ -78,6 +79,7 @@ describe("área, horários e valores no bloco 'Como agendar' da consulta", () =>
   it("bloco oculto por decisão da cliente não aparece nem como marcador na prévia", async () => {
     const info: ServiceInfo = {
       area: { summary: "Região de teste", details: [] },
+      species: empty,
       hours: { summary: null, details: [], hidden: true },
       pricing: { summary: "Sob consulta", details: [] },
     };
@@ -90,6 +92,7 @@ describe("área, horários e valores no bloco 'Como agendar' da consulta", () =>
   it("mostra área antes de valores, sem o bloco oculto entre eles", async () => {
     const info: ServiceInfo = {
       area: { summary: "Área X", details: [] },
+      species: empty,
       hours: { summary: "Horário Y", details: [], hidden: true },
       pricing: { summary: "Valor Z", details: [] },
     };

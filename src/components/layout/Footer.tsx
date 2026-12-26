@@ -13,7 +13,9 @@ export function Footer() {
           <p className="mt-2 text-sm">{site.role}</p>
           {site.professional.showRegistry &&
             (site.professional.crmv ? (
-              <p className="mt-1 text-sm">{site.professional.crmv}</p>
+              <p className="mt-1 text-sm">
+                {site.fullName}, {site.professional.crmv}
+              </p>
             ) : (
               showReviewMarkers && (
                 <p className="mt-1 text-sm">

@@ -21,7 +21,7 @@ export function ProfessionalDetails() {
       : []),
     // CRMV só entra se a profissional autorizar a exibição (showRegistry)
     ...(professional.showRegistry
-      ? [{ label: ui.about.registryLabel, values: professional.crmv ? [professional.crmv] : [] }]
+      ? [{ label: ui.about.registryLabel, values: professional.crmv ? [site.fullName, professional.crmv] : [] }]
       : []),
     // Exibição do CRMV em análise: na prévia aparece como marcador, na produção some
     ...(!professional.showRegistry && site.review.registryPending
@@ -38,7 +38,7 @@ export function ProfessionalDetails() {
           <dt className="text-olive-deep text-sm font-semibold">{item.label}</dt>
           {item.values.length > 0 ? (
             item.values.map((v) => (
-              <dd key={v} className="text-graphite/80 mt-1">
+              <dd key={v} className="text-graphite/80 mt-1 [text-wrap:balance]">
                 {v}
               </dd>
             ))
