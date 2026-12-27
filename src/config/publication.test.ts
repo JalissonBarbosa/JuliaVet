@@ -76,8 +76,8 @@ describe("informações comerciais (decisões de 21/12 e 26/12/2026)", () => {
     expect(site.services.info.hours.summary).toBeNull();
   });
 
-  it("nenhuma confirmação da trava foi liberada nesta etapa", () => {
-    expect(Object.values(site.confirmations).every((v) => v === false)).toBe(true);
+  it("todas as confirmações da trava foram liberadas para a publicação de 27/12/2026", () => {
+    expect(Object.values(site.confirmations).every((v) => v === true)).toBe(true);
   });
 });
 
@@ -160,7 +160,12 @@ describe("respostas complementares da Dra. Julia (26/12/2026)", () => {
     expect(site.services.emergency).toContain("combinado à parte");
   });
 
-  it("mantém o domínio provisório até o registro pela Dra. Julia", () => {
-    expect(site.url).toBe(PROVISIONAL_URL);
+  it("publica no domínio da Vercel até o registro de drajulialopes.vet.br", () => {
+    expect(site.url).toBe("https://juliavet-master-solution.vercel.app");
+    expect(site.url).not.toBe(PROVISIONAL_URL);
+  });
+
+  it("a produção está liberada: nenhuma pendência na trava", () => {
+    expect(publicationIssues()).toEqual([]);
   });
 });

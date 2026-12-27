@@ -146,14 +146,21 @@ const pendingApproval: Record<PendingArea, string | null> = {
   area: null,
 };
 
+/**
+ * Publicação liberada pelo responsável do projeto em 27/12/2026.
+ * - textoSobre, itensDosServicos, escopoVeterinario, contatos: aprovados pela Dra. Julia no questionário complementar.
+ * - informacoesComerciais: revisadas no questionário complementar; lista de municípios segue em aberto.
+ * - autorizacaoDasFotos e fotosDefinitivas: liberadas por decisão do responsável do projeto, que forneceu as fotos;
+ *   autorizações por escrito ainda devem ser arquivadas (ver relatório).
+ */
 const confirmations: Confirmations = {
-  textoSobre: false,
-  itensDosServicos: false,
-  escopoVeterinario: false,
-  informacoesComerciais: false,
-  contatos: false,
-  autorizacaoDasFotos: false,
-  fotosDefinitivas: false,
+  textoSobre: true,
+  itensDosServicos: true,
+  escopoVeterinario: true,
+  informacoesComerciais: true,
+  contatos: true,
+  autorizacaoDasFotos: true,
+  fotosDefinitivas: true,
 };
 
 /** Domínio provisório: a trava impede publicar em produção com ele */
@@ -215,10 +222,11 @@ const services = [
 
 export const site = {
   /**
-   * PENDENTE: domínio definitivo. A Dra. Julia escolheu drajulialopes.vet.br (26/12/2026).
-   * O registro é feito por ela, em nome dela; trocar este valor só depois do registro e da configuração na Vercel.
+   * Endereço oficial desde 27/12/2026: domínio de produção do projeto na Vercel.
+   * Quando a Dra. Julia registrar drajulialopes.vet.br (escolhido em 26/12/2026) e ele for ligado à Vercel,
+   * trocar este valor pelo domínio próprio.
    */
-  url: PROVISIONAL_URL as string,
+  url: "https://juliavet-master-solution.vercel.app" as string,
   /** Grafia confirmada pela Dra. Julia em 26/12/2026: sem acento, com "Dra." (preferência reafirmada em 1.8) */
   name: "Dra. Julia Lopes",
   /** Nome completo como consta no CRMV (questionário complementar 1.1): exibido junto do CRMV */
