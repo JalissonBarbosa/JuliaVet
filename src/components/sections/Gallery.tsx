@@ -5,6 +5,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { InstagramIcon } from "@/components/ui/icons";
 
 /**
+ * Todas as fotos em formato retangular, com cantos discretos (pedido de 27/12/2026).
  * A grade se adapta à quantidade de fotos em src/config/images.ts:
  * - 5 ou mais: a primeira em destaque (2×2) e as demais em quadrados;
  * - menos de 5: fotos verticais (4:5) lado a lado; no celular, a primeira
@@ -37,7 +38,7 @@ export function Gallery() {
               <li key={image.src} className={i === 0 ? "col-span-2 row-span-2" : ""}>
                 <OrganicImage
                   image={image}
-                  shape={i === 0 ? "leaf" : "soft"}
+                  shape="rect"
                   sizes={i === 0 ? "(min-width: 1024px) 40rem, 94vw" : "(min-width: 1024px) 20rem, 46vw"}
                   className="aspect-square w-full"
                 />
@@ -50,7 +51,7 @@ export function Gallery() {
               <li key={image.src} className={count % 2 === 1 && i === 0 ? "col-span-2 sm:col-span-1" : ""}>
                 <OrganicImage
                   image={image}
-                  shape={i === 0 ? "leaf" : "soft"}
+                  shape="rect"
                   sizes={`(min-width: 1280px) ${Math.round(80 / count)}rem, (min-width: 640px) ${Math.round(100 / count)}vw, ${
                     count % 2 === 1 && i === 0 ? "94vw" : "46vw"
                   }`}

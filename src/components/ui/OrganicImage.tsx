@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { ImageAsset } from "@/config/site";
 
-type Shape = "pebble" | "pebble-alt" | "leaf" | "leaf-alt" | "soft";
+type Shape = "pebble" | "pebble-alt" | "leaf" | "leaf-alt" | "soft" | "rect";
 
 const shapeClass: Record<Shape, string> = {
   pebble: "shape-pebble",
@@ -9,6 +9,8 @@ const shapeClass: Record<Shape, string> = {
   leaf: "shape-leaf",
   "leaf-alt": "shape-leaf-alt",
   soft: "rounded-[2rem]",
+  /** Retângulo com cantos discretos: usado na galeria desde 27/12/2026 */
+  rect: "rounded-2xl",
 };
 
 type Props = {

@@ -45,10 +45,10 @@ export const images = {
   visitas: {
     role: "Serviço de visitas domiciliares: animal em casa, sendo alimentado, brincando ou recebendo carinho.",
     ratio: "3:2",
-    // Origem: fotos-originais/1000434688.jpg
+    // Origem: fotos-originais/2026-12-27-gato-bengal.jpg (enviada pelo responsável do projeto em 27/12/2026)
     src: "/images/servicos/visitas.jpg",
-    alt: "Cachorro pequeno de pelo claro recebendo carinho em casa",
-    position: "50% 52%",
+    alt: "Gato bengal de pelagem laranja e listrada deitado no chão de casa, olhando para o lado",
+    position: "50% 42%",
   },
   passeios: {
     role: "Serviço de passeios: cão na guia, ao ar livre, de preferência com a Dra. Julia.",
@@ -67,18 +67,18 @@ export const images = {
     {
       role: "Galeria 1",
       ratio: "4:5",
-      // Origem: fotos-originais/1000437037.jpg
+      // Origem: fotos-originais/2026-12-27-cachorro-camiseta-rosa.jpg (enviada em 27/12/2026)
       src: "/images/galeria/galeria-01.jpg",
-      alt: "Gato malhado e branco deitado, olhando para cima",
-      position: "50% 4%",
+      alt: "Cachorrinho de pelo claro com camiseta rosa estampada de patinhas, deitado no colo",
+      position: "50% 38%",
     },
     {
       role: "Galeria 2",
       ratio: "4:5",
-      // Origem: fotos-originais/1000434415.jpg
+      // Origem: fotos-originais/2026-12-27-tutora-gato-bengal.jpg (enviada em 27/12/2026)
       src: "/images/galeria/galeria-02.jpg",
-      alt: "Gato branco de olhos verdes deitado sobre uma manta",
-      position: "50% 22%",
+      alt: "Gato bengal de pelagem pintada recebendo carinho no colo de uma mulher de óculos",
+      position: "50% 50%",
     },
     {
       role: "Galeria 3",

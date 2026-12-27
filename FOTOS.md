@@ -11,7 +11,7 @@ As fotos atuais são provisórias e servem para a apresentação da proposta.
 | --- | --- | --- | --- | --- |
 | Hero | `public/images/hero/hero.jpg` | `fotos-originais/1000434146.png` | 4:5 vertical | `50% 8%` |
 | Sobre a profissional | `public/images/sobre/sobre.jpg` | `fotos-originais/1000434482.jpg` | 4:5 vertical | `50% 30%` |
-| Visitas domiciliares | `public/images/servicos/visitas.jpg` | `fotos-originais/1000434688.jpg` | 3:2 horizontal | `50% 52%` |
+| Visitas de pet sitter | `public/images/servicos/visitas.jpg` | `fotos-originais/1000434688.jpg` | 3:2 horizontal | `50% 52%` |
 | Passeios | `public/images/servicos/passeios.jpg` | `fotos-originais/1000434429.jpg` | 3:2 horizontal | `50% 33%` |
 | Galeria 1 | `public/images/galeria/galeria-01.jpg` | `fotos-originais/1000437037.jpg` | 4:5 vertical | `50% 4%` |
 | Galeria 2 | `public/images/galeria/galeria-02.jpg` | `fotos-originais/1000434415.jpg` | 4:5 vertical | `50% 22%` |
@@ -36,7 +36,7 @@ As fotos atuais são provisórias e servem para a apresentação da proposta.
 | --- | --- | --- | --- |
 | Hero | 4:5 vertical | 1200 × 1500 px | A Dra. Julia com um animal, ou um animal em destaque |
 | Sobre | 4:5 vertical | 1200 × 1500 px | A Dra. Julia, de preferência com um animal |
-| Visitas domiciliares | 3:2 horizontal | 1500 × 1000 px | Animal em casa: comendo, brincando, recebendo carinho |
+| Visitas de pet sitter | 3:2 horizontal | 1500 × 1000 px | Animal em casa: comendo, brincando, recebendo carinho |
 | Passeios | 3:2 horizontal | 1500 × 1000 px | Cão na guia, ao ar livre |
 | Galeria | 4:5 vertical ou 1:1 | 1200 px no lado menor | Momentos reais com os animais |
 
