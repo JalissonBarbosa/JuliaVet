@@ -142,8 +142,8 @@ const pendingApproval: Record<PendingArea, string | null> = {
   petSitter: null,
   emergency: null,
   why: null,
-  // 4.1 respondida apenas com "sim": faltam os nomes dos municípios
-  area: "Aguardando a lista de municípios atendidos na consulta",
+  // Aviso retirado a pedido do responsável do projeto (27/12/2026); a área segue "Consulta: Goiânia e região"
+  area: null,
 };
 
 const confirmations: Confirmations = {

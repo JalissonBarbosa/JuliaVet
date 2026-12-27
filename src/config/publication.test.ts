@@ -133,10 +133,9 @@ describe("novo foco: consulta domiciliar (26/12/2026)", () => {
 });
 
 describe("revisão do gerente (26/12/2026)", () => {
-  it("só a área segue marcada na prévia; os textos aprovados não têm mais aviso", () => {
-    const approved = ["hero", "consultation", "includes", "about", "petSitter", "emergency", "why"] as const;
-    for (const a of approved) expect(site.review.pendingApproval[a]).toBeNull();
-    expect(site.review.pendingApproval.area).toBeTruthy();
+  it("nenhum texto segue com aviso de revisão na prévia", () => {
+    const areas = ["hero", "consultation", "includes", "area", "about", "petSitter", "emergency", "why"] as const;
+    for (const a of areas) expect(site.review.pendingApproval[a]).toBeNull();
   });
 
   it("o CRMV saiu de análise depois da autorização dela", () => {
