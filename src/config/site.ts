@@ -226,7 +226,7 @@ export const site = {
    * Quando a Dra. Julia registrar drajulialopes.vet.br (escolhido em 26/12/2026) e ele for ligado à Vercel,
    * trocar este valor pelo domínio próprio.
    */
-  url: "https://juliavet-master-solution.vercel.app" as string,
+  url: "https://juliavet.vercel.app" as string,
   /** Grafia confirmada pela Dra. Julia em 26/12/2026: sem acento, com "Dra." (preferência reafirmada em 1.8) */
   name: "Dra. Julia Lopes",
   /** Nome completo como consta no CRMV (questionário complementar 1.1): exibido junto do CRMV */

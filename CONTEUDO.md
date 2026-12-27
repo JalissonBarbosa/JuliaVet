@@ -14,7 +14,7 @@ no site publicado, ele simplesmente não aparece.
 | Informação | Caminho em `site.ts` | Onde aparece | Situação |
 | --- | --- | --- | --- |
 | Nome, cargo e primeiro nome | `name`, `fullName`, `personName`, `honorific`, `role`, `profession`, `firstName` | Cabeçalho, rodapé, mensagens, dados para o Google | "Dra. Julia Lopes" no site; nome completo "Anna Julia de Lima Lopes" junto do CRMV (questionário complementar, 26/12/2026) |
-| Domínio do site | `url` | SEO, sitemap | juliavet-master-solution.vercel.app desde 27/12/2026; trocar por drajulialopes.vet.br após o registro |
+| Domínio do site | `url` | SEO, sitemap | juliavet.vercel.app desde 27/12/2026; trocar por drajulialopes.vet.br após o registro |
 | WhatsApp e Instagram | `contact` | Botões, contato, rodapé | WhatsApp confirmado; Instagram @vet.julialopes (questionário, 9.2) |
 | Apresentação profissional | `about.title`, `about.paragraphs` | Seção "Sobre" | Aprovada por ela em 26/12/2026 (atualizar o número de anos quando mudar) |
 | Formação | `professional.education`, `professional.showEducation` | "Sobre", abaixo do texto | Fora do site, a pedido dela (`showEducation: false`) |

@@ -161,7 +161,7 @@ describe("respostas complementares da Dra. Julia (26/12/2026)", () => {
   });
 
   it("publica no domínio da Vercel até o registro de drajulialopes.vet.br", () => {
-    expect(site.url).toBe("https://juliavet-master-solution.vercel.app");
+    expect(site.url).toBe("https://juliavet.vercel.app");
     expect(site.url).not.toBe(PROVISIONAL_URL);
   });
 
