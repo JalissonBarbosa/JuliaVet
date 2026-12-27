@@ -44,19 +44,19 @@ export const images = {
   },
   visitas: {
     role: "Serviço de visitas domiciliares: animal em casa, sendo alimentado, brincando ou recebendo carinho.",
-    ratio: "3:2",
+    ratio: "4:5",
     // Origem: fotos-originais/2026-12-27-gato-bengal.jpg (enviada pelo responsável do projeto em 27/12/2026)
     src: "/images/servicos/visitas.jpg",
     alt: "Gato bengal de pelagem laranja e listrada deitado no chão de casa, olhando para o lado",
-    position: "50% 42%",
+    position: "50% 52%",
   },
   passeios: {
     role: "Serviço de passeios: cão na guia, ao ar livre, de preferência com a Dra. Julia.",
-    ratio: "3:2",
+    ratio: "4:5",
     // Origem: fotos-originais/1000434429.jpg
     src: "/images/servicos/passeios.jpg",
     alt: "Dachshund de focinho grisalho com bandana rosa, ao ar livre",
-    position: "50% 33%",
+    position: "50% 40%",
   },
   /**
    * Galeria: a grade se adapta à quantidade de fotos.

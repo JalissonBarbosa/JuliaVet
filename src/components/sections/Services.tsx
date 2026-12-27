@@ -21,21 +21,23 @@ export function Services() {
         <SectionHeading id="pet-sitter-titulo" title={services.title} intro={services.intro} />
         <PendingApproval area="petSitter" className="mt-4" />
 
-        <div className="mt-12 grid gap-6 sm:mt-16 lg:grid-cols-2 lg:gap-8">
+        {/* Cartões um abaixo do outro; a partir do tablet, foto vertical (4:5) ao lado do texto,
+            para o animal aparecer inteiro (ajuste de 27/12/2026) */}
+        <div className="mt-12 grid gap-6 sm:mt-16 lg:gap-8">
           {services.items.map((service, i) => {
             const tone = tones[i % tones.length];
             return (
               <article
                 key={service.id}
                 aria-labelledby={`servico-${service.id}`}
-                className={`flex min-w-0 flex-col rounded-[2.5rem] p-3 sm:p-4 ${tone.panel}`}
+                className={`flex min-w-0 flex-col rounded-[2.5rem] p-3 sm:p-4 md:grid md:items-center md:gap-4 ${i % 2 === 1 ? "md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]" : "md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"} ${tone.panel}`}
               >
-                <div className="relative">
+                <div className={`relative ${i % 2 === 1 ? "md:order-2" : ""}`}>
                   <OrganicImage
                     image={service.image}
                     shape="soft"
-                    sizes="(min-width: 1024px) 38rem, 94vw"
-                    className="aspect-[2/1] w-full"
+                    sizes="(min-width: 1280px) 29rem, (min-width: 768px) 38vw, 94vw"
+                    className="aspect-[4/5] w-full"
                   />
                   <span
                     className={`absolute bottom-0 left-5 inline-grid size-14 translate-y-1/2 place-items-center rounded-full ring-[6px] sm:left-7 ${tone.chip} ${
@@ -46,7 +48,7 @@ export function Services() {
                   </span>
                 </div>
 
-                <div className="flex flex-1 flex-col px-3 pt-12 pb-4 sm:px-5 sm:pb-6">
+                <div className="flex flex-1 flex-col px-3 pt-12 pb-4 sm:px-5 sm:pb-6 md:px-6 md:py-8 lg:px-10">
                   <h3 id={`servico-${service.id}`} className="text-subtitle">
                     {service.title}
                   </h3>
@@ -61,7 +63,7 @@ export function Services() {
                     ))}
                   </ul>
 
-                  <div className="mt-auto pt-7">
+                  <div className="mt-auto pt-7 md:mt-0">
                     <ButtonLink
                       href={whatsappLink(
                         fill(ui.services.whatsappMessage, { ...nameVars, service: service.title.toLowerCase() }),
