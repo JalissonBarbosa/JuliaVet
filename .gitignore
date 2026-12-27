@@ -7,3 +7,6 @@ next-env.d.ts
 .vercel
 .DS_Store
 AGENTS.md
+
+# Fotos originais da cliente: não versionar (repositório público)
+fotos-originais/
