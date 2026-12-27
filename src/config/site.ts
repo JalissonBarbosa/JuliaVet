@@ -150,8 +150,8 @@ const pendingApproval: Record<PendingArea, string | null> = {
  * Publicação liberada pelo responsável do projeto em 27/12/2026.
  * - textoSobre, itensDosServicos, escopoVeterinario, contatos: aprovados pela Dra. Julia no questionário complementar.
  * - informacoesComerciais: revisadas no questionário complementar; lista de municípios segue em aberto.
- * - autorizacaoDasFotos e fotosDefinitivas: liberadas por decisão do responsável do projeto, que forneceu as fotos;
- *   autorizações por escrito ainda devem ser arquivadas (ver relatório).
+ * - autorizacaoDasFotos: tutores autorizaram o uso das fotos pelo WhatsApp (informado pelo responsável em 27/12/2026).
+ * - fotosDefinitivas: fotos atuais aceitas como definitivas pelo responsável do projeto.
  */
 const confirmations: Confirmations = {
   textoSobre: true,
@@ -223,8 +223,8 @@ const services = [
 export const site = {
   /**
    * Endereço oficial desde 27/12/2026: domínio de produção do projeto na Vercel.
-   * Quando a Dra. Julia registrar drajulialopes.vet.br (escolhido em 26/12/2026) e ele for ligado à Vercel,
-   * trocar este valor pelo domínio próprio.
+   * Domínio próprio fora de uso por enquanto (decisão de 27/12/2026). Se um dia for registrado
+   * (ex.: drajulialopes.vet.br) e ligado à Vercel, trocar este valor.
    */
   url: "https://juliavet.vercel.app" as string,
   /** Grafia confirmada pela Dra. Julia em 26/12/2026: sem acento, com "Dra." (preferência reafirmada em 1.8) */
